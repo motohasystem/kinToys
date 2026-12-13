@@ -229,5 +229,104 @@
   },
   "options_template_manager_delete_confirm": {
     "message": "要删除模板“{name}”吗？"
+  },
+  "help_link_index": {
+    "message": "帮助"
+  },
+  "help_button_title": {
+    "message": "帮助模式（显示按钮说明）"
+  },
+  "help_mode_banner": {
+    "message": "帮助模式：将鼠标移到橙色框标出的 kinToys 按钮上即可查看说明，点击可打开详细帮助。"
+  },
+  "help_mode_hint": {
+    "message": "点击打开详细帮助"
+  },
+  "help_mode_exit": {
+    "message": "退出"
+  },
+  "help_quick_copy_title": {
+    "message": "点击复制"
+  },
+  "help_quick_copy_summary": {
+    "message": "只需点击即可复制列表页面的单元格、行、记录，或详情页面的字段值。此处选择在列表页面点击时复制的范围（cell / row / record / link）。"
+  },
+  "help_grab_copy_title": {
+    "message": "抓取复制（Grab Copy）"
+  },
+  "help_grab_copy_summary": {
+    "message": "一次复制当前页面的内容：列表和统计页面为整张表，详情页面为一条记录。结果会显示在预览中。"
+  },
+  "help_delimiter_title": {
+    "message": "分隔符（csv / tsv）"
+  },
+  "help_delimiter_summary": {
+    "message": "复制行、记录和表格时使用的分隔符。粘贴到 Excel 或电子表格时建议使用 tsv。"
+  },
+  "help_record_format_title": {
+    "message": "记录格式"
+  },
+  "help_record_format_summary": {
+    "message": "复制单条记录时使用的格式：csv/tsv、json（也可用于粘贴到其他应用）或 template（填入自定义文本）。"
+  },
+  "help_toggle_title": {
+    "message": "kinToys 开／关"
+  },
+  "help_toggle_summary": {
+    "message": "暂时停用点击复制。需要优先使用 kintone 的常规操作时请关闭。"
+  },
+  "help_template_title": {
+    "message": "模板"
+  },
+  "help_template_summary": {
+    "message": "在需要插入记录值的位置写上 %字段代码%，即可生成邮件正文等固定格式的文本。可以按名称保存多个模板并切换使用。"
+  },
+  "help_image_copy_title": {
+    "message": "图片复制"
+  },
+  "help_image_copy_summary": {
+    "message": "将详情页面的抓取复制结果以图片而非文本的形式复制到剪贴板。"
+  },
+  "help_linebreak_title": {
+    "message": "列表换行显示"
+  },
+  "help_linebreak_summary": {
+    "message": "在列表页面中，保留换行显示单行文本和多行文本单元格。"
+  },
+  "help_record_json_paste_title": {
+    "message": "粘贴记录 JSON"
+  },
+  "help_record_json_paste_summary": {
+    "message": "将以 json 格式复制的记录粘贴到其他应用的记录添加或编辑页面。仅填入字段代码和字段类型都一致的字段。"
+  },
+  "help_subtable_importer_title": {
+    "message": "子表导入器"
+  },
+  "help_subtable_importer_summary": {
+    "message": "在记录的添加或编辑页面，将剪贴板中的 CSV 作为新行批量添加到表格。第一行会与表格的列名进行匹配。"
+  },
+  "help_field_setting_copy_title": {
+    "message": "复制／粘贴字段设置"
+  },
+  "help_field_setting_copy_summary": {
+    "message": "在表单编辑的字段设置对话框中，用 ⬆️ 将设置复制为 JSON，用 ⬇️ 粘贴到其他字段。"
+  },
+  "help_filter_copy_title": {
+    "message": "复制／粘贴筛选条件"
+  },
+  "help_filter_copy_summary": {
+    "message": "在列表的筛选对话框中，用 ⬆️ 将条件和排序复制为 JSON，用 ⬇️ 粘贴到其他列表或应用。"
+  },
+  "help_plugin_config_title": {
+    "message": "导出／导入插件设置"
+  },
+  "help_plugin_config_summary": {
+    "message": "将插件的设置保存为 JSON 文件，并导入到其他应用或环境中的同一插件。"
+  },
+  "help_simple_url_title": {
+    "message": "复制简洁 URL"
+  },
+  "help_simple_url_summary": {
+    "message": "复制当前 kintone 页面的 URL，并去除多余的参数。"
   }
 }

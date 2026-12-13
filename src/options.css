@@ -627,6 +627,27 @@ body {
     text-decoration: underline;
 }
 
+/* Help mode button */
+.help-mode-button {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid var(--kintone-orange);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--kintone-orange);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.help-mode-button:hover,
+.help-mode-button.active {
+    background: var(--kintone-orange);
+    color: #fff;
+}
+
 /* Responsive */
 @media (max-width: 600px) {
     .app-container {

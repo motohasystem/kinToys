@@ -229,5 +229,104 @@
   },
   "options_template_manager_delete_confirm": {
     "message": "Xóa mẫu \"{name}\"?"
+  },
+  "help_link_index": {
+    "message": "Trợ giúp"
+  },
+  "help_button_title": {
+    "message": "Chế độ trợ giúp (giải thích các nút)"
+  },
+  "help_mode_banner": {
+    "message": "Chế độ trợ giúp: di chuột lên nút của kinToys được viền màu cam để xem giải thích. Nhấp để mở trang trợ giúp chi tiết."
+  },
+  "help_mode_hint": {
+    "message": "Nhấp để mở trợ giúp chi tiết"
+  },
+  "help_mode_exit": {
+    "message": "Thoát"
+  },
+  "help_quick_copy_title": {
+    "message": "Nhấp để sao chép"
+  },
+  "help_quick_copy_summary": {
+    "message": "Sao chép một ô, một hàng hoặc một bản ghi trong màn hình danh sách, hoặc giá trị của một trường trong màn hình chi tiết, chỉ bằng một cú nhấp. Tùy chọn này chọn nội dung được sao chép khi nhấp trong danh sách (cell / row / record / link)."
+  },
+  "help_grab_copy_title": {
+    "message": "Grab Copy"
+  },
+  "help_grab_copy_summary": {
+    "message": "Sao chép toàn bộ nội dung của màn hình hiện tại trong một lần: cả bảng ở màn hình danh sách và tổng hợp, hoặc một bản ghi ở màn hình chi tiết. Kết quả được hiển thị trong phần xem trước."
+  },
+  "help_delimiter_title": {
+    "message": "Dấu phân cách (csv / tsv)"
+  },
+  "help_delimiter_summary": {
+    "message": "Dấu phân cách dùng khi sao chép hàng, bản ghi và bảng. Chọn tsv nếu muốn dán vào Excel hoặc bảng tính."
+  },
+  "help_record_format_title": {
+    "message": "Định dạng bản ghi"
+  },
+  "help_record_format_summary": {
+    "message": "Định dạng dùng khi sao chép một bản ghi: csv/tsv, json (cũng dùng để dán sang ứng dụng khác) hoặc template (điền vào văn bản của riêng bạn)."
+  },
+  "help_toggle_title": {
+    "message": "Bật / tắt kinToys"
+  },
+  "help_toggle_summary": {
+    "message": "Tạm thời tắt tính năng nhấp để sao chép. Hãy tắt khi bạn muốn thao tác kintone như bình thường."
+  },
+  "help_template_title": {
+    "message": "Mẫu"
+  },
+  "help_template_summary": {
+    "message": "Tạo văn bản như nội dung email bằng cách viết %mã_trường% tại vị trí cần chèn giá trị của bản ghi. Bạn có thể lưu nhiều mẫu theo tên và chuyển đổi giữa chúng."
+  },
+  "help_image_copy_title": {
+    "message": "Sao chép dạng ảnh"
+  },
+  "help_image_copy_summary": {
+    "message": "Sao chép kết quả Grab Copy của màn hình chi tiết vào bộ nhớ tạm dưới dạng ảnh thay vì văn bản."
+  },
+  "help_linebreak_title": {
+    "message": "Xuống dòng trong danh sách"
+  },
+  "help_linebreak_summary": {
+    "message": "Hiển thị các ô văn bản một dòng và nhiều dòng trong màn hình danh sách kèm theo dấu xuống dòng."
+  },
+  "help_record_json_paste_title": {
+    "message": "Dán JSON bản ghi"
+  },
+  "help_record_json_paste_summary": {
+    "message": "Dán bản ghi đã sao chép ở định dạng json vào màn hình thêm hoặc sửa bản ghi của ứng dụng khác. Chỉ những trường trùng cả mã trường và loại trường mới được điền."
+  },
+  "help_subtable_importer_title": {
+    "message": "Trình nhập bảng con"
+  },
+  "help_subtable_importer_summary": {
+    "message": "Trong màn hình thêm hoặc sửa bản ghi, thêm CSV trong bộ nhớ tạm vào bảng dưới dạng các hàng mới. Dòng đầu tiên được đối chiếu với tên cột của bảng."
+  },
+  "help_field_setting_copy_title": {
+    "message": "Sao chép / dán cài đặt trường"
+  },
+  "help_field_setting_copy_summary": {
+    "message": "Trong hộp thoại cài đặt trường của trình chỉnh sửa biểu mẫu, ⬆️ sao chép cài đặt dưới dạng JSON và ⬇️ dán vào trường khác."
+  },
+  "help_filter_copy_title": {
+    "message": "Sao chép / dán điều kiện lọc"
+  },
+  "help_filter_copy_summary": {
+    "message": "Trong hộp thoại lọc của màn hình danh sách, ⬆️ sao chép điều kiện và thứ tự sắp xếp dưới dạng JSON và ⬇️ dán vào danh sách hoặc ứng dụng khác."
+  },
+  "help_plugin_config_title": {
+    "message": "Xuất / nhập cài đặt plug-in"
+  },
+  "help_plugin_config_summary": {
+    "message": "Lưu cài đặt của một plug-in vào tệp JSON và nạp vào cùng plug-in đó ở ứng dụng hoặc môi trường khác."
+  },
+  "help_simple_url_title": {
+    "message": "Sao chép URL rút gọn"
+  },
+  "help_simple_url_summary": {
+    "message": "Sao chép URL của trang kintone hiện tại sau khi loại bỏ các tham số không cần thiết."
   }
 }

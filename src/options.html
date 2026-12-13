@@ -22,11 +22,12 @@
                         <span class="tagline" data-i18n="options_header_tagline">Keep Integrating New Toys</span>
                     </div>
                 </div>
+                <button type="button" id="button_help_mode" class="help-mode-button" aria-pressed="false" data-i18n-title="help_button_title">?</button>
             </div>
         </header>
 
         <main class="main-content">
-            <section class="section-card template-section">
+            <section class="section-card template-section" data-kintoys-help="template">
                 <div class="section-header">
                     <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -89,7 +90,7 @@
                 </div>
 
                 <div class="option-group">
-                    <div class="option-item">
+                    <div class="option-item" data-kintoys-help="image-copy">
                         <label class="toggle-switch">
                             <input type="checkbox" id="enable_imagecopy_button" />
                             <span class="toggle-slider"></span>
@@ -97,7 +98,7 @@
                         <label for="enable_imagecopy_button" class="option-label" data-i18n="options_option_imagecopy">Enable image copy button</label>
                     </div>
 
-                    <div class="option-item">
+                    <div class="option-item" data-kintoys-help="linebreak">
                         <label class="toggle-switch">
                             <input type="checkbox" id="enable_break_multiline" />
                             <span class="toggle-slider"></span>
@@ -105,7 +106,7 @@
                         <label for="enable_break_multiline" class="option-label" data-i18n="options_option_break_multiline">Break multi-line and single-line text (list view)</label>
                     </div>
 
-                    <div class="option-item">
+                    <div class="option-item" data-kintoys-help="subtable-importer">
                         <label class="toggle-switch">
                             <input type="checkbox" id="enable_subtable_importer" />
                             <span class="toggle-slider"></span>
@@ -113,7 +114,7 @@
                         <label for="enable_subtable_importer" class="option-label" data-i18n="options_option_subtable_importer">Enable Subtable Importer</label>
                     </div>
 
-                    <div class="option-item">
+                    <div class="option-item" data-kintoys-help="field-setting-copy">
                         <label class="toggle-switch">
                             <input type="checkbox" id="field_setting_copy_pretty" />
                             <span class="toggle-slider"></span>
@@ -150,7 +151,8 @@
         </div>
 
         <footer class="footer">
-            <p><span data-i18n="options_footer_contact">contact:</span> <a href="https://motohasystem.kamiyama.club/" target="_blank" data-i18n="options_footer_bookmarks">bookmarks</a></p>
+            <p><span data-i18n="options_footer_contact">contact:</span> <a href="https://motohasystem.kamiyama.club/" target="_blank" data-i18n="options_footer_bookmarks">bookmarks</a>
+                | <a id="link_help_index" href="#" target="_blank" rel="noopener" data-i18n="help_link_index">help</a></p>
         </footer>
     </div>
 </body>

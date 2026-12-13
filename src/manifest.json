@@ -6,10 +6,8 @@
     "description": "Introducing the fun and playful clipboard assistant for kintone. It extracts data from any angles.",
     "permissions": [
         "storage",
-        "unlimitedStorage",
         "activeTab",
-        "contextMenus",
-        "scripting"
+        "contextMenus"
     ],
     "options_page": "src/options.html",
     "action": {
@@ -40,6 +38,7 @@
                 "embedding_script.js",
                 "embedding.css",
                 "utils.js",
+                "help_mode.js",
                 "embedding_event_handler.js"
             ],
             "matches": [

@@ -38,26 +38,12 @@ import { Utils } from "./utils.js";
         console.log(`contextMenus.onClicked: ${info}`);
         if (info.menuItemId === context.copy_simple_url.id) {
             // シンプルURLのコピー
+            // kintone のページで動く content_script に依頼する（scripting 権限を使わず、対象を kintone に限定するため）
             if (tab != undefined && tab.id != undefined) {
-                // ブラウザのアドレスバーのURLをクリップボードにコピーする
-                chrome.scripting.executeScript({
-                    target: { tabId: tab.id },
-                    func: () => {
-                        let simplified = window.location.href;
-
-                        // 1つ目のURL: 先頭からrecord=43までを残す
-                        simplified = simplified.replace(/(#record=\d+).*/, '$1');
-
-                        // 2つ目のURL: ?view=\d までを残す。q&が入る場合を考慮する。
-                        simplified = simplified.replace(/\?q?&?(view=\d+).*/, '?$1');
-
-                        window.focus();
-                        navigator.clipboard.writeText(simplified).then(() => {
-                            console.log('URLをクリップボードにコピーしました');
-                        }).catch(err => {
-                            console.error('クリップボードへのコピーに失敗しました:', err);
-                        });
-
+                chrome.tabs.sendMessage(tab.id, { name: Utils.Messages.copySimpleUrl }, (_response) => {
+                    if (chrome.runtime.lastError) {
+                        // kintone 以外のページでは content_script が無いため、何もしない
+                        console.warn('copySimpleUrl message not delivered:', chrome.runtime.lastError);
                     }
                 });
             }

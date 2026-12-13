@@ -229,5 +229,104 @@
   },
   "options_template_manager_delete_confirm": {
     "message": "ลบเทมเพลต \"{name}\" หรือไม่?"
+  },
+  "help_link_index": {
+    "message": "ความช่วยเหลือ"
+  },
+  "help_button_title": {
+    "message": "โหมดช่วยเหลือ (แสดงคำอธิบายปุ่ม)"
+  },
+  "help_mode_banner": {
+    "message": "โหมดช่วยเหลือ: วางเมาส์บนปุ่มของ kinToys ที่มีกรอบสีส้มเพื่อดูคำอธิบาย คลิกเพื่อเปิดหน้าช่วยเหลือโดยละเอียด"
+  },
+  "help_mode_hint": {
+    "message": "คลิกเพื่อเปิดความช่วยเหลือโดยละเอียด"
+  },
+  "help_mode_exit": {
+    "message": "ออก"
+  },
+  "help_quick_copy_title": {
+    "message": "คลิกเพื่อคัดลอก"
+  },
+  "help_quick_copy_summary": {
+    "message": "คัดลอกเซลล์ แถว หรือเรกคอร์ดในหน้ารายการ หรือค่าของฟิลด์ในหน้ารายละเอียด ได้ด้วยการคลิกเพียงครั้งเดียว ตัวเลือกนี้ใช้กำหนดสิ่งที่จะคัดลอกเมื่อคลิกในหน้ารายการ (cell / row / record / link)"
+  },
+  "help_grab_copy_title": {
+    "message": "Grab Copy"
+  },
+  "help_grab_copy_summary": {
+    "message": "คัดลอกเนื้อหาของหน้าจอปัจจุบันในครั้งเดียว: ทั้งตารางในหน้ารายการและหน้าสรุป หรือเรกคอร์ดเดียวในหน้ารายละเอียด ผลลัพธ์จะแสดงในตัวอย่าง"
+  },
+  "help_delimiter_title": {
+    "message": "ตัวคั่น (csv / tsv)"
+  },
+  "help_delimiter_summary": {
+    "message": "ตัวคั่นที่ใช้เมื่อคัดลอกแถว เรกคอร์ด และตาราง เลือก tsv หากต้องการวางใน Excel หรือสเปรดชีต"
+  },
+  "help_record_format_title": {
+    "message": "รูปแบบเรกคอร์ด"
+  },
+  "help_record_format_summary": {
+    "message": "รูปแบบที่ใช้เมื่อคัดลอกเรกคอร์ดเดียว: csv/tsv, json (ใช้วางลงในแอปอื่นได้ด้วย) หรือ template (เติมลงในข้อความของคุณเอง)"
+  },
+  "help_toggle_title": {
+    "message": "เปิด / ปิด kinToys"
+  },
+  "help_toggle_summary": {
+    "message": "ปิดการคลิกเพื่อคัดลอกชั่วคราว ปิดเมื่อต้องการใช้งาน kintone ตามปกติ"
+  },
+  "help_template_title": {
+    "message": "เทมเพลต"
+  },
+  "help_template_summary": {
+    "message": "สร้างข้อความ เช่น เนื้อหาอีเมล โดยเขียน %รหัสฟิลด์% ในตำแหน่งที่ต้องการแทรกค่าของเรกคอร์ด สามารถบันทึกเทมเพลตหลายรายการตามชื่อและสลับใช้งานได้"
+  },
+  "help_image_copy_title": {
+    "message": "คัดลอกเป็นรูปภาพ"
+  },
+  "help_image_copy_summary": {
+    "message": "คัดลอกผลลัพธ์ Grab Copy ของหน้ารายละเอียดไปยังคลิปบอร์ดเป็นรูปภาพแทนข้อความ"
+  },
+  "help_linebreak_title": {
+    "message": "แสดงการขึ้นบรรทัดใหม่ในรายการ"
+  },
+  "help_linebreak_summary": {
+    "message": "แสดงเซลล์ข้อความบรรทัดเดียวและหลายบรรทัดในหน้ารายการพร้อมการขึ้นบรรทัดใหม่"
+  },
+  "help_record_json_paste_title": {
+    "message": "วาง JSON ของเรกคอร์ด"
+  },
+  "help_record_json_paste_summary": {
+    "message": "วางเรกคอร์ดที่คัดลอกในรูปแบบ json ลงในหน้าเพิ่มหรือแก้ไขเรกคอร์ดของแอปอื่น เฉพาะฟิลด์ที่รหัสฟิลด์และประเภทฟิลด์ตรงกันเท่านั้นที่จะถูกเติมค่า"
+  },
+  "help_subtable_importer_title": {
+    "message": "ตัวนำเข้าตารางย่อย"
+  },
+  "help_subtable_importer_summary": {
+    "message": "ในหน้าเพิ่มหรือแก้ไขเรกคอร์ด เพิ่ม CSV ในคลิปบอร์ดลงในตารางเป็นแถวใหม่ บรรทัดแรกจะถูกจับคู่กับชื่อคอลัมน์ของตาราง"
+  },
+  "help_field_setting_copy_title": {
+    "message": "คัดลอก / วางการตั้งค่าฟิลด์"
+  },
+  "help_field_setting_copy_summary": {
+    "message": "ในกล่องโต้ตอบการตั้งค่าฟิลด์ของตัวแก้ไขฟอร์ม ⬆️ คัดลอกการตั้งค่าเป็น JSON และ ⬇️ วางลงในฟิลด์อื่น"
+  },
+  "help_filter_copy_title": {
+    "message": "คัดลอก / วางเงื่อนไขตัวกรอง"
+  },
+  "help_filter_copy_summary": {
+    "message": "ในกล่องโต้ตอบตัวกรองของหน้ารายการ ⬆️ คัดลอกเงื่อนไขและการเรียงลำดับเป็น JSON และ ⬇️ วางลงในรายการหรือแอปอื่น"
+  },
+  "help_plugin_config_title": {
+    "message": "ส่งออก / นำเข้าการตั้งค่าปลั๊กอิน"
+  },
+  "help_plugin_config_summary": {
+    "message": "บันทึกการตั้งค่าของปลั๊กอินเป็นไฟล์ JSON และโหลดเข้าสู่ปลั๊กอินเดียวกันในแอปหรือสภาพแวดล้อมอื่น"
+  },
+  "help_simple_url_title": {
+    "message": "คัดลอก URL แบบย่อ"
+  },
+  "help_simple_url_summary": {
+    "message": "คัดลอก URL ของหน้า kintone ปัจจุบันโดยตัดพารามิเตอร์ที่ไม่จำเป็นออก"
   }
 }

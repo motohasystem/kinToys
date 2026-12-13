@@ -3,6 +3,7 @@
  */
 
 import { Utils } from "../utils";
+import { HtmlSanitizer } from "./html_sanitizer";
 // import { Names } from "./Names";
 
 interface DialogJson {
@@ -647,7 +648,8 @@ export class SettingDialogDuplicator {
 
         if (value != null) {
             const oldValue = el.innerHTML;
-            el.innerHTML = value;
+            // 他人から受け取った設定 JSON の HTML でもスクリプトが動かないよう無害化してから入れる
+            el.innerHTML = HtmlSanitizer.sanitize(value);
             // エディタに変更を認識させる
             el.dispatchEvent(new Event("input", { bubbles: true }));
             el.dispatchEvent(new Event("keyup", { bubbles: true }));

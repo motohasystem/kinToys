@@ -13,6 +13,7 @@
  */
 
 import { Utils } from "../utils";
+import { HtmlSanitizer } from "./html_sanitizer";
 
 const COPY_ICON_ID = "copy_button";
 const PASTE_ICON_ID = "paste_button";
@@ -162,6 +163,7 @@ export class FieldSettingDuplicator {
         const makeIcon = (id: string, label: string, handler: (e: MouseEvent) => void) => {
             const icon = document.createElement("span");
             icon.id = id;
+            icon.setAttribute("data-kintoys-help", "field-setting-copy");   // ヘルプモードの対象（lib/help_mode.ts）
             icon.textContent = label;
             icon.style.cursor = "pointer";
             icon.style.display = "inline-block";
@@ -957,7 +959,8 @@ export class FieldSettingDuplicator {
     _writeRichEditor(dlg: HTMLElement, html: string) {
         const el = this._richEditor(dlg);
         if (el == null) return;
-        el.innerHTML = html;
+        // 他人から受け取った設定 JSON の HTML でもスクリプトが動かないよう無害化してから入れる
+        el.innerHTML = HtmlSanitizer.sanitize(html);
         el.dispatchEvent(new Event("input", { bubbles: true }));
         el.dispatchEvent(new Event("keyup", { bubbles: true }));
         el.dispatchEvent(new Event("blur", { bubbles: true }));

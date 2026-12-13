@@ -8,6 +8,8 @@ const DETAIL_EXCLUDE_TYPES = new Set(["label", "hr", "spacer", "file", "link", "
 const DETAIL_MULTI_VALUE_TYPES = new Set(["check_box", "multiple_select", "user_select", "organization_select", "group_select"]);
 // 詳細画面のフィールドタイプをラッパのクラス名から判定する（例: control-single_line_text-field-gaia → single_line_text）
 const DETAIL_FIELD_TYPE_RE = /control-([a-z_]+)-field-gaia/;
+// 入力操作の要素（テキストエリア・テキストフィールド・リッチエディター等）。クリックしてもコピーしない
+const INPUT_ELEMENT_SELECTOR = "input, textarea, select, [contenteditable]:not([contenteditable='false'])";
 
 // 画面内のDOMにクリックイベントを配布するクラス
 export class ClickEventDealer {
@@ -130,6 +132,9 @@ export class ClickEventDealer {
             // body への委譲のため、テーブル外のクリックは対象外とする
             if (target.closest("table") == null) return;
 
+            // テキストエリア・テキストフィールド等の入力操作ではコピーしない
+            if (target.closest(INPUT_ELEMENT_SELECTOR)) return;
+
             // カーソル形状を取得する
             var computedStyle = window.getComputedStyle(target);
             var cursorStyle = computedStyle.getPropertyValue('cursor');
@@ -232,7 +237,7 @@ export class ClickEventDealer {
             if (valueEl == null) return;
 
             // リンク・ボタン等の操作要素は遷移/操作を優先し、コピー対象外とする
-            if (target.closest("a, button, input, textarea, select")) return;
+            if (target.closest("a, button") || target.closest(INPUT_ELEMENT_SELECTOR)) return;
             if (window.getComputedStyle(target).cursor === "pointer") return;
 
             // フィールドラッパのクラス名から型を判定

@@ -2,6 +2,7 @@ import { I18n, I18nMessages } from "./i18n";
 import { Utils } from "./utils";
 import { tryShowReviewDialog, forceShowReviewDialog } from "./lib/review_dialog";
 import type { PasteField } from "./lib/record_json_paster";
+import { HELP_ATTR, HelpMode, collectHelpTexts, helpUrl } from "./lib/help_mode";
 
 (() => {
     const { Ids, Labels, Events } = Utils;
@@ -18,6 +19,8 @@ import type { PasteField } from "./lib/record_json_paster";
         i18nMessages = messages;
         document.documentElement.lang = lang;
         I18n.applyToDom(messages);
+
+        setupHelpMode(lang);
 
         Utils.Labels.label_table_copy_button = t("popup_button_copy");
         Utils.Labels.label_template_imagecopy_button = t("popup_button_copy_image");
@@ -89,6 +92,7 @@ import type { PasteField } from "./lib/record_json_paster";
                 // ラベルを label_table_copy_button に変更
                 if (flag_imagecopy) {
                     tableCopyButton.value = Labels.label_template_imagecopy_button;
+                    document.getElementById("help_target_button")?.setAttribute(HELP_ATTR, "image-copy");
                 }
                 else {
                     tableCopyButton.value = Labels.label_table_copy_button;
@@ -188,6 +192,46 @@ import type { PasteField } from "./lib/record_json_paster";
     }
 
 
+    // ヘルプモード: 「?」ボタンを押すと、ポップアップ内と開いている kintone 画面の kinToys ボタンが
+    // 説明表示（ホバー）＋ヘルプページを開く（クリック）動作に切り替わる
+    function setupHelpMode(lang: string) {
+        const link = document.getElementById("link_help_index") as HTMLAnchorElement | null;
+        if (link) link.href = helpUrl(lang);
+
+        const button = document.getElementById("button_help_mode") as HTMLButtonElement | null;
+        if (!button) return;
+
+        const texts = collectHelpTexts(i18nMessages);
+        const helpMode = new HelpMode();
+        const setPressed = (pressed: boolean) => {
+            button.classList.toggle("active", pressed);
+            button.setAttribute("aria-pressed", String(pressed));
+        };
+        // kintone の画面側（embedding_script.ts）にも同じモードの開始／終了を伝える
+        const notifyPage = async (stop: boolean) => {
+            const tab = await getActiveTab();
+            if (tab?.id == undefined) return;
+            chrome.tabs.sendMessage(tab.id, { name: Utils.Messages.helpModeStart, lang, texts, stop }, () => {
+                void chrome.runtime.lastError;   // kintone 以外のページでは届かない（無視してよい）
+            });
+        };
+
+        button.addEventListener("click", () => {
+            if (helpMode.active) {
+                helpMode.stop();
+                return;
+            }
+            helpMode.start({
+                lang, texts, onStop: () => {
+                    setPressed(false);
+                    notifyPage(true);
+                }
+            });
+            setPressed(true);
+            notifyPage(false);
+        });
+    }
+
     function getActiveTab(): Promise<chrome.tabs.Tab | undefined> {
         return new Promise((resolve) => {
             chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => resolve(tabs[0]));
@@ -203,6 +247,8 @@ import type { PasteField } from "./lib/record_json_paster";
         button.value = t("popup_button_paste");
         button.disabled = true;
         textarea.classList.add("paste_mode");
+        document.getElementById("help_target_button")?.setAttribute(HELP_ATTR, "record-json-paste");
+        document.getElementById("help_target_preview")?.setAttribute(HELP_ATTR, "record-json-paste");
         textarea.placeholder = t("popup_paste_placeholder");
         textarea.focus();
 

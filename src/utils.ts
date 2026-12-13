@@ -51,9 +51,11 @@ export class Utils {
 
     static Messages = {
         changeBreaklineOption: "changeBreaklineOption",
+        copySimpleUrl: "copySimpleUrl",
         changePopupOptions: "changePopupOptions",
         loadPopupOptions: "loadPopupOptions",
-        requestPopupOptions: "requestPopupOptions"
+        requestPopupOptions: "requestPopupOptions",
+        helpModeStart: "helpModeStart"   // ヘルプモードの開始（popup → content_script → embedding_script）
     }
 
     static readonly Events = {
@@ -491,8 +493,8 @@ export class Utils {
         return hashParams.get("mode") === "edit"
     }
 
-    // 渡した文字列を二重引用符で囲む
+    // 渡した文字列を二重引用符で囲む。値の中の二重引用符は "" にエスケープする（RFC 4180）
     static quote(text: string | null) {
-        return `"${text}"`;
+        return `"${String(text ?? "").replace(/"/g, '""')}"`;
     }
 }

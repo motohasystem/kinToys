@@ -229,5 +229,104 @@
   },
   "options_template_manager_delete_confirm": {
     "message": "Delete the template \"{name}\"?"
+  },
+  "help_link_index": {
+    "message": "Help"
+  },
+  "help_button_title": {
+    "message": "Help mode (explain the buttons)"
+  },
+  "help_mode_banner": {
+    "message": "Help mode: hover over a kinToys button outlined in orange to see what it does. Click it to open the detailed help page."
+  },
+  "help_mode_hint": {
+    "message": "Click to open the detailed help"
+  },
+  "help_mode_exit": {
+    "message": "Exit"
+  },
+  "help_quick_copy_title": {
+    "message": "Click to copy"
+  },
+  "help_quick_copy_summary": {
+    "message": "Copy a cell, row or record in the list view, or a field value in the record view, with a single click. This setting chooses what a click in the list view copies (cell / row / record / link)."
+  },
+  "help_grab_copy_title": {
+    "message": "Grab Copy"
+  },
+  "help_grab_copy_summary": {
+    "message": "Copies the content of the current screen in one go: the whole table in list and report views, or the single record in the record view. The result is shown in the preview."
+  },
+  "help_delimiter_title": {
+    "message": "Delimiter (csv / tsv)"
+  },
+  "help_delimiter_summary": {
+    "message": "The delimiter used when copying rows, records and tables. Choose tsv to paste into Excel or a spreadsheet."
+  },
+  "help_record_format_title": {
+    "message": "Record format"
+  },
+  "help_record_format_summary": {
+    "message": "The format used when copying a single record: csv/tsv, json (also used for pasting into another app) or template (fills in your own text)."
+  },
+  "help_toggle_title": {
+    "message": "kinToys on / off"
+  },
+  "help_toggle_summary": {
+    "message": "Temporarily turns off click-to-copy. Switch it off when you want kintone's normal behavior."
+  },
+  "help_template_title": {
+    "message": "Templates"
+  },
+  "help_template_summary": {
+    "message": "Build text such as an email body by writing %field_code% where a record value should go. You can save several templates by name and switch between them."
+  },
+  "help_image_copy_title": {
+    "message": "Image copy"
+  },
+  "help_image_copy_summary": {
+    "message": "Copies the Grab Copy result of the record view to the clipboard as an image instead of text."
+  },
+  "help_linebreak_title": {
+    "message": "Line breaks in the list view"
+  },
+  "help_linebreak_summary": {
+    "message": "Shows single-line and multi-line text cells in the list view with their line breaks."
+  },
+  "help_record_json_paste_title": {
+    "message": "Paste record JSON"
+  },
+  "help_record_json_paste_summary": {
+    "message": "Pastes a record copied in json format into the add or edit screen of another app. Only fields whose field code and field type both match are filled in."
+  },
+  "help_subtable_importer_title": {
+    "message": "Subtable importer"
+  },
+  "help_subtable_importer_summary": {
+    "message": "On the add or edit screen, adds the CSV in your clipboard to a table as new rows. The first line is matched against the table's column names."
+  },
+  "help_field_setting_copy_title": {
+    "message": "Copy / paste field settings"
+  },
+  "help_field_setting_copy_summary": {
+    "message": "In the form editor's field settings dialog, ⬆️ copies the settings as JSON and ⬇️ pastes them into another field."
+  },
+  "help_filter_copy_title": {
+    "message": "Copy / paste filter conditions"
+  },
+  "help_filter_copy_summary": {
+    "message": "In the list view's filter dialog, ⬆️ copies the conditions and sort order as JSON and ⬇️ pastes them into another view or app."
+  },
+  "help_plugin_config_title": {
+    "message": "Export / import plug-in settings"
+  },
+  "help_plugin_config_summary": {
+    "message": "Saves a plug-in's settings to a JSON file and loads them into the same plug-in in another app or environment."
+  },
+  "help_simple_url_title": {
+    "message": "Copy simple URL"
+  },
+  "help_simple_url_summary": {
+    "message": "Copies the URL of the current kintone page with the unnecessary parameters removed."
   }
 }

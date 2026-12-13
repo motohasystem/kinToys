@@ -38,9 +38,11 @@ export class Names {
 
     static readonly Messages = {
         changeBreaklineOption: "changeBreaklineOption",
+        copySimpleUrl: "copySimpleUrl",
         changePopupOptions: "changePopupOptions",
         loadPopupOptions: "loadPopupOptions",
-        requestPopupOptions: "requestPopupOptions"
+        requestPopupOptions: "requestPopupOptions",
+        helpModeStart: "helpModeStart"   // ヘルプモードの開始（popup → content_script → embedding_script）
     };
 
     static readonly Events = {

@@ -1,6 +1,7 @@
 // import { Names } from "./lib/Names";
 import { I18n, I18nMessages } from "./i18n";
 import { Utils } from "./utils";
+import { HelpMode, collectHelpTexts, helpUrl } from "./lib/help_mode";
 
 export type Options = { [key: string]: string | {} };
 
@@ -20,6 +21,7 @@ export type Options = { [key: string]: string | {} };
         i18nMessages = messages;
         document.documentElement.lang = lang;
         I18n.applyToDom(messages);
+        setupHelpMode(lang);
 
         const languageSelect = document.getElementById("select_language") as HTMLSelectElement | null;
         if (languageSelect) {
@@ -124,6 +126,29 @@ export type Options = { [key: string]: string | {} };
 
         }
     });
+
+    // ヘルプモード: 「?」ボタンを押すと、各設定項目が説明表示（ホバー）＋ヘルプページを開く（クリック）動作に切り替わる
+    function setupHelpMode(lang: string) {
+        const link = document.getElementById("link_help_index") as HTMLAnchorElement | null;
+        if (link) link.href = helpUrl(lang);
+
+        const button = document.getElementById("button_help_mode") as HTMLButtonElement | null;
+        if (!button) return;
+
+        const helpMode = new HelpMode();
+        const setPressed = (pressed: boolean) => {
+            button.classList.toggle("active", pressed);
+            button.setAttribute("aria-pressed", String(pressed));
+        };
+        button.addEventListener("click", () => {
+            if (helpMode.active) {
+                helpMode.stop();
+                return;
+            }
+            helpMode.start({ lang, texts: collectHelpTexts(i18nMessages), onStop: () => setPressed(false) });
+            setPressed(true);
+        });
+    }
 
     // ファイル選択ダイアログを開く
     function importOptionsFromFile() {
