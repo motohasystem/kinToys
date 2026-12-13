@@ -15,8 +15,8 @@ export const HELP_BASE_URL = "https://kintoys.app";
 // ヘルプ対象の要素に付ける属性（値は機能ID）
 export const HELP_ATTR = "data-kintoys-help";
 
-// 機能ID = ヘルプページのファイル名（kinToysWeb の docs/help/<機能ID>.md と docs/en/help/<機能ID>.md）。
-// 追加するときは _locales の help_<機能ID>_title / _summary と、kinToysWeb のページ・サイドバーも増やす。
+// 機能ID = ヘルプページのファイル名（kinToysWeb の help/<機能ID>.html と en/help/<機能ID>.html）。
+// 追加するときは _locales の help_<機能ID>_title / _summary と、kinToysWeb のページ・目次（help/index.html）も増やす。
 export const HELP_FEATURES = [
     "quick-copy",
     "grab-copy",
