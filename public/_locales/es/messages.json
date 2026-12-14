@@ -113,6 +113,12 @@
   "popup_section_common_delimiter": {
     "message": "[Común] Delimitador:"
   },
+  "popup_toggle_all_title": {
+    "message": "Activar / desactivar todo kinToys"
+  },
+  "popup_click_range_off_title": {
+    "message": "Al hacer clic no se copia (lista y detalle)"
+  },
   "popup_section_index_click_range": {
     "message": "[Lista] Rango de clic en tabla:"
   },
@@ -273,7 +279,7 @@
     "message": "kinToys activado / desactivado"
   },
   "help_toggle_summary": {
-    "message": "Desactiva temporalmente la copia con un clic. Apáguelo cuando quiera el comportamiento normal de kintone."
+    "message": "Desactiva temporalmente todas las funciones de kinToys. Mientras está apagado, la copia con clic se detiene y los botones que kinToys añade a kintone se ocultan."
   },
   "help_template_title": {
     "message": "Plantillas"

@@ -113,6 +113,12 @@
   "popup_section_common_delimiter": {
     "message": "[Chung] Dấu phân cách:"
   },
+  "popup_toggle_all_title": {
+    "message": "Bật / tắt toàn bộ kinToys"
+  },
+  "popup_click_range_off_title": {
+    "message": "Nhấp chuột không sao chép (danh sách và chi tiết)"
+  },
   "popup_section_index_click_range": {
     "message": "[Danh sách] Phạm vi nhấp bảng:"
   },
@@ -273,7 +279,7 @@
     "message": "Bật / tắt kinToys"
   },
   "help_toggle_summary": {
-    "message": "Tạm thời tắt tính năng nhấp để sao chép. Hãy tắt khi bạn muốn thao tác kintone như bình thường."
+    "message": "Tạm thời tắt mọi tính năng của kinToys. Khi đang tắt, sao chép bằng nhấp chuột ngừng hoạt động và các nút kinToys thêm vào kintone sẽ bị ẩn."
   },
   "help_template_title": {
     "message": "Mẫu"

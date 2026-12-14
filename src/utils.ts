@@ -15,7 +15,7 @@ export class Utils {
     static readonly Ids = {
         id_fillin_template: "textarea_fillin_template",
         id_radio_csv_tsv: "radio_csv_tsv",      // csv または tsv のラジオボタンID
-        id_radio_cell_record: "radio_cell_record",  // cell, row, record, link のラジオボタンID
+        id_radio_cell_record: "radio_cell_record",  // off, cell, row, record, link のラジオボタンID（off はクリックコピーをしない）
         id_radio_data_template: "radio_data_template",  // template, csv/tsv, json のラジオボタンID
         id_popup_preview: "textarea_clipboard_preview", // ポップアップのプレビュー領域
         id_applied_template: "applied_template", // 適用中テンプレートの表示領域

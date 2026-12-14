@@ -9,6 +9,15 @@ import { Options } from "./options";
     const Messages = Names.Messages
     const Events = Names.Events
 
+    // ポップアップ右上の「全体」スイッチがオフのとき true。
+    // オフの間は <html> に data-kintoys-disabled を付け、kinToys が画面に置いたボタン類を
+    // embedding.css で隠す（各機能の監視処理は止めずに、見えない・押せない状態にする）。
+    let allDisabled = false;
+    function applyAllDisabled(value: unknown) {
+        allDisabled = value === "disabled";
+        document.documentElement.toggleAttribute("data-kintoys-disabled", allDisabled);
+    }
+
 
     let lastUrl = location.href;
 
@@ -73,6 +82,7 @@ import { Options } from "./options";
         chrome.storage.local.get(Names.LOCAL_KEYS),
     ]).then(([syncOptions, localOptions]) => {
         const options = { ...syncOptions, ...localOptions };
+        applyAllDisabled(options[CONST.id_checkbox_on_off]);
         // console.log({ 'merged storage options': options });
 
         if (options.hasOwnProperty(CONST.id_enable_subtable_importer) && options[CONST.id_enable_subtable_importer] == "true") {
@@ -141,6 +151,7 @@ import { Options } from "./options";
                 else if (key === CONST.id_checkbox_on_off) {
                     console.log("有効/無効のチェックが変更されました");
                     checkbox_on_off = change.newValue
+                    applyAllDisabled(change.newValue);
                 }
                 else if (key === CONST.id_enable_break_multiline) {
                     console.log("改行表示のチェックが変更されました");
@@ -219,6 +230,10 @@ import { Options } from "./options";
             // ポップアップの「?」ボタン: ページ内の kinToys ボタンのヘルプモードを embedding_script.ts に中継する
             window.postMessage({ type: Messages.helpModeStart, data: { lang: request.lang, texts: request.texts, stop: request.stop } }, location.origin)
             sendResponse({ action: Messages.helpModeStart });
+        }
+        else if (allDisabled && (request.name === Messages.copySimpleUrl || request.name === Messages.changeBreaklineOption)) {
+            // 「全体」がオフの間は、右クリックメニューの機能（シンプルURLコピー・改行表示の切り替え）も動かさない
+            sendResponse({ action: request.name, disabled: true });
         }
         else if (request.name === Messages.copySimpleUrl) {
             // ブラウザのアドレスバーのURLを、不要なパラメータを除いてクリップボードにコピーする

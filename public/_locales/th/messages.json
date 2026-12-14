@@ -113,6 +113,12 @@
   "popup_section_common_delimiter": {
     "message": "[ทั่วไป] ตัวคั่น:"
   },
+  "popup_toggle_all_title": {
+    "message": "เปิด／ปิด kinToys ทั้งหมด"
+  },
+  "popup_click_range_off_title": {
+    "message": "คลิกแล้วไม่คัดลอก (หน้ารายการและรายละเอียด)"
+  },
   "popup_section_index_click_range": {
     "message": "[รายการ] ช่วงการคลิกตาราง:"
   },
@@ -273,7 +279,7 @@
     "message": "เปิด / ปิด kinToys"
   },
   "help_toggle_summary": {
-    "message": "ปิดการคลิกเพื่อคัดลอกชั่วคราว ปิดเมื่อต้องการใช้งาน kintone ตามปกติ"
+    "message": "สวิตช์สำหรับปิดทุกฟังก์ชันของ kinToys ชั่วคราว ขณะปิดอยู่ การคลิกเพื่อคัดลอกจะหยุดทำงาน และปุ่มที่ kinToys เพิ่มในหน้า kintone จะถูกซ่อน"
   },
   "help_template_title": {
     "message": "เทมเพลต"

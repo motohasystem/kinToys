@@ -1,4 +1,10 @@
 
+/* ポップアップ右上の「全体」スイッチがオフの間は、kinToys が画面に置いたボタン類を隠す。
+   data-kintoys-help は kinToys のボタン類すべてに付けている属性（content_script.ts が <html> に data-kintoys-disabled を付ける） */
+html[data-kintoys-disabled] [data-kintoys-help] {
+    display: none !important;
+}
+
 .file-input-wrapper {
     position: relative;
     width: fit-content;

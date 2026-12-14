@@ -113,6 +113,12 @@
   "popup_section_common_delimiter": {
     "message": "[Comum] Delimitador:"
   },
+  "popup_toggle_all_title": {
+    "message": "Ativar / desativar todo o kinToys"
+  },
+  "popup_click_range_off_title": {
+    "message": "Clicar não copia (lista e detalhe)"
+  },
   "popup_section_index_click_range": {
     "message": "[Lista] Alcance do clique na tabela:"
   },
@@ -273,7 +279,7 @@
     "message": "kinToys ligado / desligado"
   },
   "help_toggle_summary": {
-    "message": "Desativa temporariamente a cópia com um clique. Desligue quando quiser o comportamento normal do kintone."
+    "message": "Desativa temporariamente todos os recursos do kinToys. Enquanto estiver desligado, a cópia com clique para e os botões que o kinToys adiciona ao kintone ficam ocultos."
   },
   "help_template_title": {
     "message": "Modelos"

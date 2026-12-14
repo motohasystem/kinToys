@@ -113,6 +113,12 @@
   "popup_section_common_delimiter": {
     "message": "[通用] 分隔符:"
   },
+  "popup_toggle_all_title": {
+    "message": "開啟／關閉整個 kinToys"
+  },
+  "popup_click_range_off_title": {
+    "message": "點擊時不複製（列表和詳情頁面）"
+  },
   "popup_section_index_click_range": {
     "message": "[列表] 表格點擊範圍:"
   },
@@ -273,7 +279,7 @@
     "message": "kinToys 開／關"
   },
   "help_toggle_summary": {
-    "message": "暫時停用點擊複製。需要優先使用 kintone 的一般操作時請關閉。"
+    "message": "暫時停用 kinToys 全部功能的開關。關閉期間，點擊複製不會執行，kinToys 加到 kintone 頁面的按鈕也會隱藏。"
   },
   "help_template_title": {
     "message": "範本"

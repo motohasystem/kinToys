@@ -113,6 +113,12 @@
   "popup_section_common_delimiter": {
     "message": "[Common] Delimiter:"
   },
+  "popup_toggle_all_title": {
+    "message": "Turn all of kinToys on / off"
+  },
+  "popup_click_range_off_title": {
+    "message": "Clicking does not copy (list and record views)"
+  },
   "popup_section_index_click_range": {
     "message": "[List] Table click range:"
   },
@@ -273,7 +279,7 @@
     "message": "kinToys on / off"
   },
   "help_toggle_summary": {
-    "message": "Temporarily turns off click-to-copy. Switch it off when you want kintone's normal behavior."
+    "message": "Temporarily turns off every kinToys feature. While it is off, click-to-copy stops and the buttons kinToys adds to kintone are hidden."
   },
   "help_template_title": {
     "message": "Templates"

@@ -19,7 +19,7 @@ export class ClickEventDealer {
     prevInterval: number | undefined;
     prevTd: HTMLElement | undefined;
 
-    radio_cell_record: "cell" | "row" | "record" | "link" = "record";
+    radio_cell_record: "off" | "cell" | "row" | "record" | "link" = "record";   // off はクリックコピー（一覧・詳細）をしない
     radio_csv_tsv: "csv" | "tsv" = "csv";
     radio_data_template: "data" | "template" | "json" = "data";
     checkbox_on_off: "enabled" | "disabled" = "enabled";
@@ -57,7 +57,7 @@ export class ClickEventDealer {
         console.log({ setOptions: opt })
 
         if ('radio_cell_record' in opt && opt['radio_cell_record'] != null) {
-            this.radio_cell_record = opt['radio_cell_record'] as "cell" | "row" | "record" | "link";
+            this.radio_cell_record = opt['radio_cell_record'] as "off" | "cell" | "row" | "record" | "link";
             this.copyTarget = this.radio_cell_record;
         }
 
@@ -100,8 +100,8 @@ export class ClickEventDealer {
             this.previousFunction = undefined;
         }
 
-        // 機能オンオフチェックボックスがオフの場合はクリックイベントを配布せずに終了する
-        if (this.checkbox_on_off == "disabled") {
+        // 機能オンオフチェックボックスがオフ、または抽出範囲が off の場合はクリックイベントを配布せずに終了する
+        if (this.checkbox_on_off == "disabled" || this.copyTarget === "off") {
             return;
         }
 
@@ -220,7 +220,8 @@ export class ClickEventDealer {
 
         // 詳細画面以外、または機能オフのときは登録しない
         if (Utils.whereAmI(location.href) !== Utils.PageCategory.detail) return;
-        if (this.checkbox_on_off === "disabled") return;
+        // 抽出範囲が off のときは、詳細画面のフィールドクリックコピーも止める
+        if (this.checkbox_on_off === "disabled" || this.radio_cell_record === "off") return;
 
         const handler = (event: MouseEvent) => {
             const target = event.target as HTMLElement | null;
@@ -580,6 +581,9 @@ export class ClickEventDealer {
         const table = document.querySelector("table");
         if (!table) return;
 
+        // 「全体」がオフの間は改行表示もやめる（すでに当てたスタイルは外す）
+        const whiteSpace = this.checkbox_on_off === "disabled" ? "" : "pre-line";
+
         // テーブルのすべての行にスタイルを適用
         // class="recordlist-multiple_line_text-gaia" が付与されているセルの中にあるspan要素に対してスタイルを適用する
         const rows = table.querySelectorAll("tr");
@@ -589,7 +593,7 @@ export class ClickEventDealer {
                 if (cell.classList.contains(Utils.CONST.class_multiline_text) || cell.classList.contains(Utils.CONST.class_singleline_text)) {
                     const span = cell.querySelector("span");
                     if (span) {
-                        span.style.whiteSpace = "pre-line";
+                        span.style.whiteSpace = whiteSpace;
                     }
                 }
             });

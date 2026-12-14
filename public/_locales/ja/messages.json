@@ -113,6 +113,12 @@
   "popup_section_common_delimiter": {
     "message": "[共通] 区切り文字:"
   },
+  "popup_toggle_all_title": {
+    "message": "kinToys 全体のオン／オフ"
+  },
+  "popup_click_range_off_title": {
+    "message": "クリックしてもコピーしない（一覧・詳細画面）"
+  },
   "popup_section_index_click_range": {
     "message": "[一覧画面] テーブルクリックの抽出範囲:"
   },
@@ -273,7 +279,7 @@
     "message": "kinToys のオン／オフ"
   },
   "help_toggle_summary": {
-    "message": "クリックコピーを一時的に止めるスイッチです。kintone の通常の操作を優先したいときにオフにします。"
+    "message": "kinToys のすべての機能を一時的に止めるスイッチです。オフの間は、クリックコピーも、kintone 画面に追加されるボタンも動きません。"
   },
   "help_template_title": {
     "message": "テンプレート"
