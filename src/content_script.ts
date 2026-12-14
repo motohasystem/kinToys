@@ -9,6 +9,15 @@ import { Options } from "./options";
     const Messages = Names.Messages
     const Events = Names.Events
 
+    // ポップアップ右上の「全体」スイッチがオフのとき true。
+    // オフの間は <html> に data-kintoys-disabled を付け、kinToys が画面に置いたボタン類を
+    // embedding.css で隠す（各機能の監視処理は止めずに、見えない・押せない状態にする）。
+    let allDisabled = false;
+    function applyAllDisabled(value: unknown) {
+        allDisabled = value === "disabled";
+        document.documentElement.toggleAttribute("data-kintoys-disabled", allDisabled);
+    }
+
 
     let lastUrl = location.href;
 
@@ -73,6 +82,7 @@ import { Options } from "./options";
         chrome.storage.local.get(Names.LOCAL_KEYS),
     ]).then(([syncOptions, localOptions]) => {
         const options = { ...syncOptions, ...localOptions };
+        applyAllDisabled(options[CONST.id_checkbox_on_off]);
         // console.log({ 'merged storage options': options });
 
         if (options.hasOwnProperty(CONST.id_enable_subtable_importer) && options[CONST.id_enable_subtable_importer] == "true") {
@@ -102,7 +112,7 @@ import { Options } from "./options";
 
             window.postMessage({
                 type: Messages.loadPopupOptions, data: options
-            }, "*")
+            }, location.origin)
         });
 
         // document_start で動くため、ハードリロード（Ctrl+Shift+R）等で HTML の取得が遅いと
@@ -141,12 +151,13 @@ import { Options } from "./options";
                 else if (key === CONST.id_checkbox_on_off) {
                     console.log("有効/無効のチェックが変更されました");
                     checkbox_on_off = change.newValue
+                    applyAllDisabled(change.newValue);
                 }
                 else if (key === CONST.id_enable_break_multiline) {
                     console.log("改行表示のチェックが変更されました");
                     window.postMessage({
                         type: Messages.changeBreaklineOption, data: change.newValue
-                    })
+                    }, location.origin)
                     return
                 }
             }
@@ -159,7 +170,7 @@ import { Options } from "./options";
                     radio_cell_record,
                     checkbox_on_off
                 }
-            }, "*")
+            }, location.origin)
         }
     });
 
@@ -189,16 +200,19 @@ import { Options } from "./options";
             // const embedder = new TemplateEmbedder(template)
             // 
 
-            // 埋め込みリクエストの受信を先に登録
-            window.addEventListener("message", (event) => {
+            // 埋め込みリクエストの受信を先に登録（requestId で自分宛ての応答だけを受け、受信後に解除する）
+            const requestId = `${Date.now()}-${Math.random()}`
+            const onEmbedded = (event: MessageEvent) => {
                 if (event.source !== window) return;
-                if (event.data.type !== "kintoneRecordInfoEmbedded") return;
+                if (event.data.type !== "kintoneRecordInfoEmbedded" || event.data.requestId !== requestId) return;
+                window.removeEventListener("message", onEmbedded);
                 const embedded = event.data.data;
                 sendResponse({ action: Events.template_copy_button_clicked, data: embedded, alignment: alignment });
-            });
+            };
+            window.addEventListener("message", onEmbedded);
 
             // 埋め込みリクエストを embedding_scripts.ts に送信する
-            window.postMessage({ type: Events.template_copy_button_clicked, data: template, alignment: alignment }, "*")
+            window.postMessage({ type: Events.template_copy_button_clicked, data: template, alignment: alignment, requestId }, location.origin)
         }
         // ポップアップで貼り付けたレコードJSONを embedding_script.ts に中継する
         else if (request.name === Events.record_json_paste_preview || request.name === Events.record_json_paste_apply) {
@@ -210,7 +224,34 @@ import { Options } from "./options";
                 sendResponse({ action: request.name, data: event.data.data, error: event.data.error });
             };
             window.addEventListener("message", onResult);
-            window.postMessage({ type: request.name, data: request.json, excluded: request.excluded, requestId }, "*")
+            window.postMessage({ type: request.name, data: request.json, excluded: request.excluded, requestId }, location.origin)
+        }
+        else if (request.name === Messages.helpModeStart) {
+            // ポップアップの「?」ボタン: ページ内の kinToys ボタンのヘルプモードを embedding_script.ts に中継する
+            window.postMessage({ type: Messages.helpModeStart, data: { lang: request.lang, texts: request.texts, stop: request.stop } }, location.origin)
+            sendResponse({ action: Messages.helpModeStart });
+        }
+        else if (allDisabled && (request.name === Messages.copySimpleUrl || request.name === Messages.changeBreaklineOption)) {
+            // 「全体」がオフの間は、右クリックメニューの機能（シンプルURLコピー・改行表示の切り替え）も動かさない
+            sendResponse({ action: request.name, disabled: true });
+        }
+        else if (request.name === Messages.copySimpleUrl) {
+            // ブラウザのアドレスバーのURLを、不要なパラメータを除いてクリップボードにコピーする
+            let simplified = window.location.href;
+
+            // 1つ目のURL: 先頭からrecord=43までを残す
+            simplified = simplified.replace(/(#record=\d+).*/, '$1');
+
+            // 2つ目のURL: ?view=\d までを残す。q&が入る場合を考慮する。
+            simplified = simplified.replace(/\?q?&?(view=\d+).*/, '?$1');
+
+            window.focus();
+            navigator.clipboard.writeText(simplified).then(() => {
+                console.log('URLをクリップボードにコピーしました');
+            }).catch(err => {
+                console.error('クリップボードへのコピーに失敗しました:', err);
+            });
+            sendResponse({ action: Messages.copySimpleUrl });
         }
         else if (request.name === Messages.changeBreaklineOption) {
             // ここで改行表示メッセージを受け取る

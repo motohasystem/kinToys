@@ -113,6 +113,12 @@
   "popup_section_common_delimiter": {
     "message": "[Común] Delimitador:"
   },
+  "popup_toggle_all_title": {
+    "message": "Activar / desactivar todo kinToys"
+  },
+  "popup_click_range_off_title": {
+    "message": "Al hacer clic no se copia (lista y detalle)"
+  },
   "popup_section_index_click_range": {
     "message": "[Lista] Rango de clic en tabla:"
   },
@@ -229,5 +235,104 @@
   },
   "options_template_manager_delete_confirm": {
     "message": "¿Eliminar la plantilla \"{name}\"?"
+  },
+  "help_link_index": {
+    "message": "Ayuda"
+  },
+  "help_button_title": {
+    "message": "Modo de ayuda (explica los botones)"
+  },
+  "help_mode_banner": {
+    "message": "Modo de ayuda: pase el cursor sobre un botón de kinToys resaltado en naranja para ver qué hace. Haga clic para abrir la ayuda detallada."
+  },
+  "help_mode_hint": {
+    "message": "Haga clic para abrir la ayuda detallada"
+  },
+  "help_mode_exit": {
+    "message": "Salir"
+  },
+  "help_quick_copy_title": {
+    "message": "Copiar con un clic"
+  },
+  "help_quick_copy_summary": {
+    "message": "Copie una celda, una fila o un registro de la vista de lista, o el valor de un campo de la vista de registro, con un solo clic. Este ajuste elige qué se copia al hacer clic en la lista (cell / row / record / link)."
+  },
+  "help_grab_copy_title": {
+    "message": "Grab Copy"
+  },
+  "help_grab_copy_summary": {
+    "message": "Copia de una vez el contenido de la pantalla actual: toda la tabla en las vistas de lista e informe, o el registro en la vista de registro. El resultado se muestra en la vista previa."
+  },
+  "help_delimiter_title": {
+    "message": "Delimitador (csv / tsv)"
+  },
+  "help_delimiter_summary": {
+    "message": "El delimitador que se usa al copiar filas, registros y tablas. Elija tsv para pegar en Excel o en una hoja de cálculo."
+  },
+  "help_record_format_title": {
+    "message": "Formato de registro"
+  },
+  "help_record_format_summary": {
+    "message": "El formato que se usa al copiar un solo registro: csv/tsv, json (también sirve para pegar en otra aplicación) o template (rellena su propio texto)."
+  },
+  "help_toggle_title": {
+    "message": "kinToys activado / desactivado"
+  },
+  "help_toggle_summary": {
+    "message": "Desactiva temporalmente todas las funciones de kinToys. Mientras está apagado, la copia con clic se detiene y los botones que kinToys añade a kintone se ocultan."
+  },
+  "help_template_title": {
+    "message": "Plantillas"
+  },
+  "help_template_summary": {
+    "message": "Cree textos, como el cuerpo de un correo, escribiendo %código_de_campo% donde deba ir el valor del registro. Puede guardar varias plantillas con nombre y alternar entre ellas."
+  },
+  "help_image_copy_title": {
+    "message": "Copia como imagen"
+  },
+  "help_image_copy_summary": {
+    "message": "Copia el resultado de Grab Copy de la vista de registro al portapapeles como imagen en lugar de texto."
+  },
+  "help_linebreak_title": {
+    "message": "Saltos de línea en la lista"
+  },
+  "help_linebreak_summary": {
+    "message": "Muestra las celdas de texto de una línea y de varias líneas de la vista de lista con sus saltos de línea."
+  },
+  "help_record_json_paste_title": {
+    "message": "Pegar JSON de registro"
+  },
+  "help_record_json_paste_summary": {
+    "message": "Pega un registro copiado en formato json en la pantalla de alta o edición de otra aplicación. Solo se rellenan los campos cuyo código y tipo coinciden."
+  },
+  "help_subtable_importer_title": {
+    "message": "Importador de subtablas"
+  },
+  "help_subtable_importer_summary": {
+    "message": "En la pantalla de alta o edición, añade el CSV del portapapeles a una tabla como filas nuevas. La primera línea se compara con los nombres de las columnas de la tabla."
+  },
+  "help_field_setting_copy_title": {
+    "message": "Copiar / pegar ajustes de campo"
+  },
+  "help_field_setting_copy_summary": {
+    "message": "En el diálogo de ajustes de campo del editor de formularios, ⬆️ copia los ajustes como JSON y ⬇️ los pega en otro campo."
+  },
+  "help_filter_copy_title": {
+    "message": "Copiar / pegar condiciones de filtro"
+  },
+  "help_filter_copy_summary": {
+    "message": "En el diálogo de filtro de la vista de lista, ⬆️ copia las condiciones y el orden como JSON y ⬇️ los pega en otra vista o aplicación."
+  },
+  "help_plugin_config_title": {
+    "message": "Exportar / importar ajustes de plug-in"
+  },
+  "help_plugin_config_summary": {
+    "message": "Guarda los ajustes de un plug-in en un archivo JSON y los carga en el mismo plug-in de otra aplicación o entorno."
+  },
+  "help_simple_url_title": {
+    "message": "Copiar URL simple"
+  },
+  "help_simple_url_summary": {
+    "message": "Copia la URL de la página de kintone actual sin los parámetros innecesarios."
   }
 }

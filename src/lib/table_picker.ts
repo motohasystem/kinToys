@@ -45,7 +45,8 @@ export class TablePicker {
         }
 
         const delimiter = mode === 'csv' ? ',' : '\t';
-        const quote = (str: string) => `"${str}"`;
+        // 値の中の二重引用符は "" にエスケープする（RFC 4180）
+        const quote = (str: string) => `"${String(str ?? "").replace(/"/g, '""')}"`;
 
         const textvalue = table.map((row) => {
             return row.map(cell => quote(cell)).join(delimiter)

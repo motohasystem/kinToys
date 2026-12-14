@@ -53,51 +53,6 @@ export class SubtableImporter {
         }, 2000);
     }
 
-    // ボタンにクリップボードの中身を表示するツールチップ吹き出しを表示する
-    showClipboardTooltip(button: HTMLElement, text: string) {
-        if (!button) return; // ボタンが見つからない場合は終了
-        const tooltip = document.createElement("div");
-        if (this.isCsvOrTsv(text)) {
-            tooltip.textContent = text
-            tooltip.style.width = "400px"; // Set a fixed width for the tooltip
-            tooltip.style.fontSize = "12px";
-        }
-        else {
-            tooltip.textContent = "🤔";
-            tooltip.style.fontSize = "24px";
-        }
-
-        tooltip.style.position = "absolute";
-        tooltip.style.backgroundColor = "#0a0";
-        tooltip.style.color = "#fff";
-        tooltip.style.padding = "5px 10px";
-        tooltip.style.borderRadius = "5px";
-        tooltip.style.boxShadow = "0 2px 5px rgba(0, 0, 0, 0.2)";
-        tooltip.style.whiteSpace = "pre-wrap"; // Preserve line breaks
-        tooltip.style.overflow = "hidden"; // Hide overflowed content
-        tooltip.style.textOverflow = "ellipsis"; // Add ellipsis for overflowed text
-        tooltip.style.textAlign = "left"; // Align text to the left
-        tooltip.style.zIndex = "1000";
-        tooltip.style.transform = "translate(-50%, -100%)";
-        tooltip.style.left = "50%";
-        tooltip.style.top = "-10px";
-
-        // Add a small triangle (the "horn") to the tooltip
-        const triangle = document.createElement("div");
-        triangle.style.position = "absolute";
-        triangle.style.width = "0";
-        triangle.style.height = "0";
-        triangle.style.borderLeft = "5px solid transparent";
-        triangle.style.borderRight = "5px solid transparent";
-        triangle.style.borderTop = "5px solid #0a0";
-        triangle.style.top = "100%";
-        triangle.style.left = "50%";
-        triangle.style.transform = "translateX(-50%)";
-        triangle.style.backgroundColor = "transparent";
-
-        button.appendChild(tooltip);
-    };
-
     // テキストの内容がcsv形式かtsv形式かを判定する
     isCsvOrTsv(text: string): boolean {
         const lines = text.split("\n");
@@ -150,25 +105,7 @@ export class SubtableImporter {
                         });
                 }.bind(this));
 
-                // ホバーすると、ツールチップにクリップボードの中身を表示する
-                pasteButton.addEventListener("mouseover", function () {
-                    console.log("Mouse over paste button");
-                    window.navigator.clipboard.readText().then((text) => {
-                        self.showClipboardTooltip(pasteButton, text);
-                    }).catch((_error) => {
-                        console.error("フォーカスが外れているためクリップボードが読み込めません。");
-                    });
-                }.bind(this));
-
-                // ホバーが外れたら、ツールチップを消す
-                pasteButton.addEventListener("mouseout", function () {
-                    console.log("Mouse out of paste button");
-                    const tooltip = pasteButton.querySelector("div");
-                    if (tooltip) {
-                        pasteButton.removeChild(tooltip);
-                    }
-                }
-                    .bind(this));
+                // クリップボードはクリック時のみ読み取る（ホバーでの読み取り・プレビュー表示は、意図せず内容が画面に出るため行わない）
 
             } else {
                 console.log("Paste button not found.");
@@ -205,6 +142,7 @@ export class SubtableImporter {
 
         const pasteButton = document.createElement("button");
         pasteButton.textContent = "⬇";
+        pasteButton.setAttribute("data-kintoys-help", "subtable-importer");   // ヘルプモードの対象（lib/help_mode.ts）
         table.parentNode?.appendChild(pasteButton);
 
         pasteButton.style.color = "white";

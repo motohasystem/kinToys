@@ -113,6 +113,12 @@
   "popup_section_common_delimiter": {
     "message": "[共通] 区切り文字:"
   },
+  "popup_toggle_all_title": {
+    "message": "kinToys 全体のオン／オフ"
+  },
+  "popup_click_range_off_title": {
+    "message": "クリックしてもコピーしない（一覧・詳細画面）"
+  },
   "popup_section_index_click_range": {
     "message": "[一覧画面] テーブルクリックの抽出範囲:"
   },
@@ -229,5 +235,104 @@
   },
   "options_template_manager_delete_confirm": {
     "message": "テンプレート「{name}」を削除しますか?"
+  },
+  "help_link_index": {
+    "message": "ヘルプ"
+  },
+  "help_button_title": {
+    "message": "ヘルプモード（ボタンの説明を表示）"
+  },
+  "help_mode_banner": {
+    "message": "ヘルプモード: オレンジの枠で囲まれた kinToys のボタンにカーソルを合わせると説明を表示します。クリックすると詳しいヘルプを開きます。"
+  },
+  "help_mode_hint": {
+    "message": "クリックで詳しいヘルプを開く"
+  },
+  "help_mode_exit": {
+    "message": "終了"
+  },
+  "help_quick_copy_title": {
+    "message": "クリックコピー"
+  },
+  "help_quick_copy_summary": {
+    "message": "一覧画面のセル・行・レコードや、詳細画面のフィールドの値を、クリックするだけでコピーします。ここでは一覧画面でクリックしたときにコピーする範囲（cell / row / record / link）を選びます。"
+  },
+  "help_grab_copy_title": {
+    "message": "コピー取得（Grab Copy）"
+  },
+  "help_grab_copy_summary": {
+    "message": "開いている画面の内容をまとめてコピーします。一覧・集計画面では表全体、詳細画面ではレコード1件を取得し、結果をプレビューに表示します。"
+  },
+  "help_delimiter_title": {
+    "message": "区切り文字（csv / tsv）"
+  },
+  "help_delimiter_summary": {
+    "message": "行・レコード・表をコピーするときの区切り文字です。Excel やスプレッドシートに貼り付けるなら tsv が便利です。"
+  },
+  "help_record_format_title": {
+    "message": "レコード単位の書式"
+  },
+  "help_record_format_summary": {
+    "message": "レコード1件をコピーするときの形式です。csv/tsv、json（別アプリへの貼り付けにも使えます）、template（定型文への差し込み）から選びます。"
+  },
+  "help_toggle_title": {
+    "message": "kinToys のオン／オフ"
+  },
+  "help_toggle_summary": {
+    "message": "kinToys のすべての機能を一時的に止めるスイッチです。オフの間は、クリックコピーも、kintone 画面に追加されるボタンも動きません。"
+  },
+  "help_template_title": {
+    "message": "テンプレート"
+  },
+  "help_template_summary": {
+    "message": "%フィールドコード% と書いた場所にレコードの値を差し込んで、メール文面などの定型文を作ります。名前を付けて複数保存し、切り替えて使えます。"
+  },
+  "help_image_copy_title": {
+    "message": "画像コピー"
+  },
+  "help_image_copy_summary": {
+    "message": "詳細画面でコピー取得した内容を、テキストではなく画像としてクリップボードにコピーします。"
+  },
+  "help_linebreak_title": {
+    "message": "一覧の改行表示"
+  },
+  "help_linebreak_summary": {
+    "message": "一覧画面で、文字列（1行）・文字列（複数行）のセルを改行したまま表示します。"
+  },
+  "help_record_json_paste_title": {
+    "message": "レコードJSONの貼り付け"
+  },
+  "help_record_json_paste_summary": {
+    "message": "詳細画面で json 形式でコピーしたレコードを、別アプリのレコード追加・編集画面に貼り付けます。フィールドコードとフィールドタイプが一致するフィールドだけが対象です。"
+  },
+  "help_subtable_importer_title": {
+    "message": "サブテーブルインポーター"
+  },
+  "help_subtable_importer_summary": {
+    "message": "レコードの追加・編集画面で、クリップボードの CSV をテーブルの行としてまとめて追加します。1行目の見出しをテーブルの列名と照合します。"
+  },
+  "help_field_setting_copy_title": {
+    "message": "フィールド設定のコピー／ペースト"
+  },
+  "help_field_setting_copy_summary": {
+    "message": "フォーム編集のフィールド設定ダイアログの内容を、⬆️ で JSON としてコピーし、⬇️ で別のフィールドに貼り付けます。"
+  },
+  "help_filter_copy_title": {
+    "message": "絞り込み条件のコピー／ペースト"
+  },
+  "help_filter_copy_summary": {
+    "message": "一覧の「絞り込む」ダイアログの条件とソートを、⬆️ で JSON としてコピーし、⬇️ で別の一覧やアプリに貼り付けます。"
+  },
+  "help_plugin_config_title": {
+    "message": "プラグイン設定のエクスポート／インポート"
+  },
+  "help_plugin_config_summary": {
+    "message": "プラグイン設定画面の内容を JSON ファイルに保存し、別のアプリや環境の同じプラグインに読み込みます。"
+  },
+  "help_simple_url_title": {
+    "message": "シンプルURLをコピー"
+  },
+  "help_simple_url_summary": {
+    "message": "開いている kintone 画面のURLから、余分なパラメータを取り除いてコピーします。"
   }
 }

@@ -63,6 +63,7 @@ export class FilterDialogDuplicator {
 
         const copyIcon = document.createElement("span");
         copyIcon.id = COPY_ICON_ID;
+        copyIcon.setAttribute("data-kintoys-help", "filter-copy");   // ヘルプモードの対象（lib/help_mode.ts）
         copyIcon.textContent = "⬆️";
         copyIcon.style.cursor = "pointer";
         copyIcon.onclick = (event) => {
@@ -78,6 +79,7 @@ export class FilterDialogDuplicator {
 
         const pasteIcon = document.createElement("span");
         pasteIcon.id = PASTE_ICON_ID;
+        pasteIcon.setAttribute("data-kintoys-help", "filter-copy");
         pasteIcon.textContent = "⬇️";
         pasteIcon.style.cursor = "pointer";
         pasteIcon.onclick = (event) => {

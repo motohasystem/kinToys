@@ -171,6 +171,28 @@
             border-style: dashed;
         }
 
+        /* ヘルプモードの「?」ボタン */
+        .help_mode_button {
+            width: 24px;
+            height: 24px;
+            margin-left: 10px;
+            padding: 0;
+            border: 1px solid #F09200;
+            border-radius: 50%;
+            background-color: #fff;
+            color: #F09200;
+            font-size: 14px;
+            font-weight: bold;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .help_mode_button:hover,
+        .help_mode_button.active {
+            background-color: #F09200;
+            color: #fff;
+        }
+
         .icon {
             float: left;
             padding: 0px 20px;
@@ -200,6 +222,7 @@
             margin-bottom: 10px;
             padding: 10px;
         }
+
 
         .toggle_on_off input[type="checkbox"] {
             display: none;
@@ -268,6 +291,15 @@
             transition: background-color 0.3s;
             cursor: pointer;
             font-size: medium;
+        }
+
+        /* 選択肢が5つ並ぶ「抽出範囲」用。1行に収まるよう間隔を詰める */
+        .radio_set.radio_set_compact {
+            gap: 6px;
+        }
+
+        .radio_set_compact label {
+            padding: 10px 7px;
         }
 
         .unit input[type="radio"]:checked+label {
@@ -369,19 +401,21 @@
             <h1>kinToys<span class="tagline" data-i18n="options_header_tagline"> - Keep Integrating New Toys</tagline>
             </h1>
             <a href="chrome-extension://johmoplafihagepgbceblbhlmacejoee/src/options.html" target="_blank" data-i18n="popup_link_options">options</a>
+            | <a id="link_help_index" href="#" target="_blank" rel="noopener" data-i18n="help_link_index">help</a>
+            <button type="button" id="button_help_mode" class="help_mode_button" aria-pressed="false" data-i18n-title="help_button_title">?</button>
             <!-- <a href="chrome-extension://cmekdehkdgdeflndlembcpnecfiefmho/src/options.html" target="_blank">options</a> -->
         </div>
 
-        <div class="toggle_on_off top_grid_3">
+        <div class="toggle_on_off top_grid_3" data-kintoys-help="toggle">
             <input type="checkbox" id="checkbox_on_off" name="checkbox_on_off" value="enabled"  checked>
-            <label for="checkbox_on_off"></label>
+            <label for="checkbox_on_off" data-i18n-title="popup_toggle_all_title"></label>
         </div>
     </div>
     <!-- <div class="description">
     </div> -->
     <div class="columns">
         <div class="left_column control_parts">
-            <div class="body">
+            <div class="body" data-kintoys-help="delimiter">
                 <h3 data-i18n="popup_section_common_delimiter">[Common] Delimiter:</h3>
                 <div class="radio_set">
                     <span class="unit">
@@ -394,9 +428,13 @@
                     </span>
                 </div>
             </div>
-            <div class="body">
+            <div class="body" data-kintoys-help="quick-copy">
                 <h3 data-i18n="popup_section_index_click_range">[List] Table click range:</h3>
-                <div class="radio_set">
+                <div class="radio_set radio_set_compact">
+                    <span class="unit">
+                        <input type="radio" id="radio_tablecopy_off" name="radio_cell_record" value="off">
+                        <label for="radio_tablecopy_off" data-i18n-title="popup_click_range_off_title">off</label>
+                    </span>
                     <span class="unit">
                         <input type="radio" id="radio_tablecopy_cell" name="radio_cell_record" value="cell" checked>
                         <label for="radio_tablecopy_cell">cell</label>
@@ -415,7 +453,7 @@
                     </span>
                 </div>
             </div>
-            <div class="body">
+            <div class="body" data-kintoys-help="record-format">
                 <h3 data-i18n="popup_section_index_detail_record_format">[List/Detail] Record format:</h3>
                 <div class="radio_set">
                     <span class="unit">
@@ -432,16 +470,16 @@
                         <label for="radio_recordcopy_template">template</label>
                     </span>
                 </div>
-                <div id="applied_template" class="information"></div>
+                <div id="applied_template" class="information" data-kintoys-help="template"></div>
             </div>
-            <div class="body">
+            <div class="body" id="help_target_button" data-kintoys-help="grab-copy">
                 <input type="button" id="button_table_copy" class="copy_button" value="Grab Copy" data-i18n-value="popup_button_copy">
             </div>
 
         </div>
 
         <div class="right_column">
-            <div class="body">
+            <div class="body" id="help_target_preview" data-kintoys-help="grab-copy">
                 <h3 data-i18n="popup_section_preview_title">Clipboard Preview</h3>
                 <div class="textarea_template">
                     <textarea id="textarea_clipboard_preview"></textarea>
@@ -452,7 +490,7 @@
 
     <!-- レコードJSON貼り付けの対象表示（追加/編集画面のみ。ポップアップ幅いっぱいに表示） -->
     <div class="body">
-        <div id="paste_status" class="information" hidden></div>
+        <div id="paste_status" class="information" data-kintoys-help="record-json-paste" hidden></div>
     </div>
 
     <!-- <div class="links">

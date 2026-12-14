@@ -2,6 +2,7 @@ import { ClickEventDealer } from "./lib/clickevent_dealer";
 // import { Names } from "./lib/Names";
 import { FieldSettingDuplicator } from "./lib/field_setting_duplicator";
 import { FilterDialogDuplicator } from "./lib/filter_dialog_duplicator";
+import { HELP_ATTR, HelpMode } from "./lib/help_mode";
 import { RecordJsonPaster } from "./lib/record_json_paster";
 import { TemplateEmbedder } from "./lib/template_embedder";
 // import { Options } from "./options";
@@ -29,8 +30,11 @@ import { Utils } from "./utils";
     // ポップアップから受け取ったレコードJSONを、追加/編集画面に貼り付ける
     const jsonPaster = new RecordJsonPaster()
 
+    // ポップアップの「?」ボタンで入るヘルプモード（ページ内の kinToys ボタンの説明表示）
+    const helpMode = new HelpMode()
+
     // kintone.events.on とは別のタイミングで実行しておく必要がある
-    window.postMessage({ type: Utils.Messages.requestPopupOptions }, "*")
+    window.postMessage({ type: Utils.Messages.requestPopupOptions }, location.origin)
 
     window.addEventListener("message", (event) => {
         console.log({ event })
@@ -44,6 +48,7 @@ import { Utils } from "./utils";
             const template = event.data.data;
             const embedder = new TemplateEmbedder(template);
             const alignment = event.data.alignment  // データの形状(csv, tsv またはテンプレート)
+            const requestId = event.data.requestId
 
             const pageCategory = Utils.whereAmI(location.href)
             if (pageCategory !== Utils.PageCategory.detail) {
@@ -60,10 +65,12 @@ import { Utils } from "./utils";
                         const records = resp.records
                         const response = embedder.embedRecords(records, template).join('\n')
                         console.log({ response })
-                        window.postMessage({ type: "kintoneRecordInfoEmbedded", data: response }, "*")
+                        window.postMessage({ type: "kintoneRecordInfoEmbedded", requestId, data: response }, location.origin)
                     },
                     (error) => {
                         console.error({ error })
+                        // 応答待ちの content_script に空で返し、ポップアップ側でエラー表示させる
+                        window.postMessage({ type: "kintoneRecordInfoEmbedded", requestId, data: "" }, location.origin)
                     }
                 )
             }
@@ -87,7 +94,7 @@ import { Utils } from "./utils";
                     }
                 }
                 console.log({ response })
-                window.postMessage({ type: "kintoneRecordInfoEmbedded", data: response }, "*")
+                window.postMessage({ type: "kintoneRecordInfoEmbedded", requestId, data: response }, location.origin)
             }
         }
         else if (event.data.type === Utils.Messages.changePopupOptions || event.data.type === Utils.Messages.loadPopupOptions) {
@@ -111,12 +118,21 @@ import { Utils } from "./utils";
             const requestId = event.data.requestId
             const task = event.data.type === Utils.Events.record_json_paste_apply ? jsonPaster.apply(text, event.data.excluded ?? []) : jsonPaster.preview(text)
             task.then((result) => {
-                window.postMessage({ type: Utils.Events.record_json_paste_result, requestId, data: result }, "*")
+                window.postMessage({ type: Utils.Events.record_json_paste_result, requestId, data: result }, location.origin)
             }).catch((error) => {
                 console.error(error)
                 const message = error instanceof Error ? error.message : JSON.stringify(error)
-                window.postMessage({ type: Utils.Events.record_json_paste_result, requestId, error: message }, "*")
+                window.postMessage({ type: Utils.Events.record_json_paste_result, requestId, error: message }, location.origin)
             })
+        }
+        else if (event.data.type === Utils.Messages.helpModeStart) {
+            // 文言は textContent で表示し、リンク先は機能IDから組み立てる（受け取った値をURLやHTMLに使わない）
+            const data = event.data.data ?? {}
+            if (data.stop) {
+                helpMode.stop()
+            } else {
+                helpMode.start({ lang: data.lang, texts: data.texts ?? {}, exitOnOpen: true })
+            }
         }
         else if (event.data.type === Utils.Messages.changeBreaklineOption) {
             // ブレークラインオプションが変更された
@@ -229,6 +245,7 @@ import { Utils } from "./utils";
         const button = document.createElement("button");
         button.textContent = textContent;
         button.className = "custom-export-label";
+        button.setAttribute(HELP_ATTR, "plugin-config");
         button.onclick = function () {
             const url = location.href;
             if (url === null) return;
@@ -302,6 +319,7 @@ import { Utils } from "./utils";
         const label = document.createElement("label");
         label.htmlFor = "file-input";
         label.className = "custom-file-label";
+        label.setAttribute(HELP_ATTR, "plugin-config");
         label.textContent = textContent;
 
         wrapper.appendChild(fileInput);
@@ -330,12 +348,17 @@ import { Utils } from "./utils";
                     // JSONとしてパース
                     const settings = JSON.parse(result);
 
-                    // 設定を適用
-                    if (settings) {
-                        kintone.plugin.app.setConfig(settings);
-                    } else {
-                        console.error("Invalid settings format.");
+                    // プラグイン設定は { キー: 文字列 } の形のみ受け付ける
+                    if (!isPluginConfig(settings)) {
+                        alert("プラグイン設定の形式ではないため、インポートを中止しました。\n（値がすべて文字列のオブジェクトである必要があります）");
+                        return;
                     }
+
+                    // 適用前に内容を確認する
+                    if (!confirm(make_import_confirm_message(file.name, settings))) return;
+
+                    // 設定を適用
+                    kintone.plugin.app.setConfig(settings);
                 } catch (error: unknown) {
                     if (error instanceof Error) {
                         console.error("Error parsing JSON: " + error.message);
@@ -347,9 +370,31 @@ import { Utils } from "./utils";
 
             // ファイルをテキストとして読み込む
             reader.readAsText(file);
+            // 確認ダイアログでキャンセルした後に、同じファイルを選び直せるようにする
+            fileInput.value = "";
         };
 
         return wrapper;
+    }
+
+    // kintone.plugin.app.setConfig に渡せる形（値がすべて文字列のプレーンオブジェクト）かどうか
+    function isPluginConfig(value: unknown): value is { [key: string]: string } {
+        if (value == null || typeof value !== "object" || Array.isArray(value)) return false;
+        return Object.values(value).every((v) => typeof v === "string");
+    }
+
+    // インポート確認ダイアログの文言。キーと値の先頭を一覧にする
+    function make_import_confirm_message(filename: string, settings: { [key: string]: string }) {
+        const MAX_KEYS = 15;
+        const MAX_VALUE_LENGTH = 40;
+        const keys = Object.keys(settings);
+        const lines = keys.slice(0, MAX_KEYS).map((key) => {
+            const value = settings[key].replace(/\s+/g, " ");
+            const shown = value.length > MAX_VALUE_LENGTH ? `${value.substring(0, MAX_VALUE_LENGTH)}…` : value;
+            return `・${key}: ${shown}`;
+        });
+        if (keys.length > MAX_KEYS) lines.push(`…ほか ${keys.length - MAX_KEYS} 件`);
+        return `「${filename}」の内容で、このプラグインの設定を上書きします（${keys.length} 項目）。\n\n${lines.join("\n")}\n\nよろしいですか？`;
     }
 
     insertScriptButtons();

@@ -8,6 +8,8 @@ const DETAIL_EXCLUDE_TYPES = new Set(["label", "hr", "spacer", "file", "link", "
 const DETAIL_MULTI_VALUE_TYPES = new Set(["check_box", "multiple_select", "user_select", "organization_select", "group_select"]);
 // 詳細画面のフィールドタイプをラッパのクラス名から判定する（例: control-single_line_text-field-gaia → single_line_text）
 const DETAIL_FIELD_TYPE_RE = /control-([a-z_]+)-field-gaia/;
+// 入力操作の要素（テキストエリア・テキストフィールド・リッチエディター等）。クリックしてもコピーしない
+const INPUT_ELEMENT_SELECTOR = "input, textarea, select, [contenteditable]:not([contenteditable='false'])";
 
 // 画面内のDOMにクリックイベントを配布するクラス
 export class ClickEventDealer {
@@ -17,7 +19,7 @@ export class ClickEventDealer {
     prevInterval: number | undefined;
     prevTd: HTMLElement | undefined;
 
-    radio_cell_record: "cell" | "row" | "record" | "link" = "record";
+    radio_cell_record: "off" | "cell" | "row" | "record" | "link" = "record";   // off はクリックコピー（一覧・詳細）をしない
     radio_csv_tsv: "csv" | "tsv" = "csv";
     radio_data_template: "data" | "template" | "json" = "data";
     checkbox_on_off: "enabled" | "disabled" = "enabled";
@@ -55,7 +57,7 @@ export class ClickEventDealer {
         console.log({ setOptions: opt })
 
         if ('radio_cell_record' in opt && opt['radio_cell_record'] != null) {
-            this.radio_cell_record = opt['radio_cell_record'] as "cell" | "row" | "record" | "link";
+            this.radio_cell_record = opt['radio_cell_record'] as "off" | "cell" | "row" | "record" | "link";
             this.copyTarget = this.radio_cell_record;
         }
 
@@ -98,8 +100,8 @@ export class ClickEventDealer {
             this.previousFunction = undefined;
         }
 
-        // 機能オンオフチェックボックスがオフの場合はクリックイベントを配布せずに終了する
-        if (this.checkbox_on_off == "disabled") {
+        // 機能オンオフチェックボックスがオフ、または抽出範囲が off の場合はクリックイベントを配布せずに終了する
+        if (this.checkbox_on_off == "disabled" || this.copyTarget === "off") {
             return;
         }
 
@@ -129,6 +131,9 @@ export class ClickEventDealer {
 
             // body への委譲のため、テーブル外のクリックは対象外とする
             if (target.closest("table") == null) return;
+
+            // テキストエリア・テキストフィールド等の入力操作ではコピーしない
+            if (target.closest(INPUT_ELEMENT_SELECTOR)) return;
 
             // カーソル形状を取得する
             var computedStyle = window.getComputedStyle(target);
@@ -215,7 +220,8 @@ export class ClickEventDealer {
 
         // 詳細画面以外、または機能オフのときは登録しない
         if (Utils.whereAmI(location.href) !== Utils.PageCategory.detail) return;
-        if (this.checkbox_on_off === "disabled") return;
+        // 抽出範囲が off のときは、詳細画面のフィールドクリックコピーも止める
+        if (this.checkbox_on_off === "disabled" || this.radio_cell_record === "off") return;
 
         const handler = (event: MouseEvent) => {
             const target = event.target as HTMLElement | null;
@@ -232,7 +238,7 @@ export class ClickEventDealer {
             if (valueEl == null) return;
 
             // リンク・ボタン等の操作要素は遷移/操作を優先し、コピー対象外とする
-            if (target.closest("a, button, input, textarea, select")) return;
+            if (target.closest("a, button") || target.closest(INPUT_ELEMENT_SELECTOR)) return;
             if (window.getComputedStyle(target).cursor === "pointer") return;
 
             // フィールドラッパのクラス名から型を判定
@@ -575,6 +581,9 @@ export class ClickEventDealer {
         const table = document.querySelector("table");
         if (!table) return;
 
+        // 「全体」がオフの間は改行表示もやめる（すでに当てたスタイルは外す）
+        const whiteSpace = this.checkbox_on_off === "disabled" ? "" : "pre-line";
+
         // テーブルのすべての行にスタイルを適用
         // class="recordlist-multiple_line_text-gaia" が付与されているセルの中にあるspan要素に対してスタイルを適用する
         const rows = table.querySelectorAll("tr");
@@ -584,7 +593,7 @@ export class ClickEventDealer {
                 if (cell.classList.contains(Utils.CONST.class_multiline_text) || cell.classList.contains(Utils.CONST.class_singleline_text)) {
                     const span = cell.querySelector("span");
                     if (span) {
-                        span.style.whiteSpace = "pre-line";
+                        span.style.whiteSpace = whiteSpace;
                     }
                 }
             });

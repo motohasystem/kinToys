@@ -113,6 +113,12 @@
   "popup_section_common_delimiter": {
     "message": "[通用] 分隔符:"
   },
+  "popup_toggle_all_title": {
+    "message": "開啟／關閉整個 kinToys"
+  },
+  "popup_click_range_off_title": {
+    "message": "點擊時不複製（列表和詳情頁面）"
+  },
   "popup_section_index_click_range": {
     "message": "[列表] 表格點擊範圍:"
   },
@@ -229,5 +235,104 @@
   },
   "options_template_manager_delete_confirm": {
     "message": "要刪除範本「{name}」嗎？"
+  },
+  "help_link_index": {
+    "message": "說明"
+  },
+  "help_button_title": {
+    "message": "說明模式（顯示按鈕說明）"
+  },
+  "help_mode_banner": {
+    "message": "說明模式：將滑鼠移到以橘色框標示的 kinToys 按鈕上即可查看說明，點擊可開啟詳細說明。"
+  },
+  "help_mode_hint": {
+    "message": "點擊開啟詳細說明"
+  },
+  "help_mode_exit": {
+    "message": "結束"
+  },
+  "help_quick_copy_title": {
+    "message": "點擊複製"
+  },
+  "help_quick_copy_summary": {
+    "message": "只要點擊即可複製清單畫面的儲存格、列、記錄，或詳細畫面的欄位值。此處選擇在清單畫面點擊時複製的範圍（cell / row / record / link）。"
+  },
+  "help_grab_copy_title": {
+    "message": "擷取複製（Grab Copy）"
+  },
+  "help_grab_copy_summary": {
+    "message": "一次複製目前畫面的內容：清單與統計畫面為整張表格，詳細畫面為一筆記錄。結果會顯示在預覽中。"
+  },
+  "help_delimiter_title": {
+    "message": "分隔符號（csv / tsv）"
+  },
+  "help_delimiter_summary": {
+    "message": "複製列、記錄和表格時使用的分隔符號。要貼到 Excel 或試算表時建議使用 tsv。"
+  },
+  "help_record_format_title": {
+    "message": "記錄格式"
+  },
+  "help_record_format_summary": {
+    "message": "複製單筆記錄時使用的格式：csv/tsv、json（也可用於貼到其他應用程式）或 template（填入自訂文字）。"
+  },
+  "help_toggle_title": {
+    "message": "kinToys 開／關"
+  },
+  "help_toggle_summary": {
+    "message": "暫時停用 kinToys 全部功能的開關。關閉期間，點擊複製不會執行，kinToys 加到 kintone 頁面的按鈕也會隱藏。"
+  },
+  "help_template_title": {
+    "message": "範本"
+  },
+  "help_template_summary": {
+    "message": "在要插入記錄值的位置寫上 %欄位代碼%，即可產生郵件內文等固定格式的文字。可以依名稱儲存多個範本並切換使用。"
+  },
+  "help_image_copy_title": {
+    "message": "圖片複製"
+  },
+  "help_image_copy_summary": {
+    "message": "將詳細畫面的擷取複製結果以圖片而非文字的形式複製到剪貼簿。"
+  },
+  "help_linebreak_title": {
+    "message": "清單換行顯示"
+  },
+  "help_linebreak_summary": {
+    "message": "在清單畫面中，保留換行顯示單行文字與多行文字儲存格。"
+  },
+  "help_record_json_paste_title": {
+    "message": "貼上記錄 JSON"
+  },
+  "help_record_json_paste_summary": {
+    "message": "將以 json 格式複製的記錄貼到其他應用程式的記錄新增或編輯畫面。僅填入欄位代碼和欄位類型都相符的欄位。"
+  },
+  "help_subtable_importer_title": {
+    "message": "子表格匯入器"
+  },
+  "help_subtable_importer_summary": {
+    "message": "在記錄的新增或編輯畫面，將剪貼簿中的 CSV 作為新列批次新增到表格。第一行會與表格的欄位名稱比對。"
+  },
+  "help_field_setting_copy_title": {
+    "message": "複製／貼上欄位設定"
+  },
+  "help_field_setting_copy_summary": {
+    "message": "在表單編輯的欄位設定對話框中，用 ⬆️ 將設定複製為 JSON，用 ⬇️ 貼到其他欄位。"
+  },
+  "help_filter_copy_title": {
+    "message": "複製／貼上篩選條件"
+  },
+  "help_filter_copy_summary": {
+    "message": "在清單的篩選對話框中，用 ⬆️ 將條件和排序複製為 JSON，用 ⬇️ 貼到其他清單或應用程式。"
+  },
+  "help_plugin_config_title": {
+    "message": "匯出／匯入外掛程式設定"
+  },
+  "help_plugin_config_summary": {
+    "message": "將外掛程式的設定儲存為 JSON 檔案，並匯入到其他應用程式或環境中的同一個外掛程式。"
+  },
+  "help_simple_url_title": {
+    "message": "複製簡潔 URL"
+  },
+  "help_simple_url_summary": {
+    "message": "複製目前 kintone 畫面的 URL，並移除多餘的參數。"
   }
 }

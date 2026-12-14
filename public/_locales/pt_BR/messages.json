@@ -113,6 +113,12 @@
   "popup_section_common_delimiter": {
     "message": "[Comum] Delimitador:"
   },
+  "popup_toggle_all_title": {
+    "message": "Ativar / desativar todo o kinToys"
+  },
+  "popup_click_range_off_title": {
+    "message": "Clicar não copia (lista e detalhe)"
+  },
   "popup_section_index_click_range": {
     "message": "[Lista] Alcance do clique na tabela:"
   },
@@ -229,5 +235,104 @@
   },
   "options_template_manager_delete_confirm": {
     "message": "Excluir o modelo \"{name}\"?"
+  },
+  "help_link_index": {
+    "message": "Ajuda"
+  },
+  "help_button_title": {
+    "message": "Modo de ajuda (explica os botões)"
+  },
+  "help_mode_banner": {
+    "message": "Modo de ajuda: passe o cursor sobre um botão do kinToys destacado em laranja para ver o que ele faz. Clique para abrir a ajuda detalhada."
+  },
+  "help_mode_hint": {
+    "message": "Clique para abrir a ajuda detalhada"
+  },
+  "help_mode_exit": {
+    "message": "Sair"
+  },
+  "help_quick_copy_title": {
+    "message": "Copiar com um clique"
+  },
+  "help_quick_copy_summary": {
+    "message": "Copie uma célula, uma linha ou um registro da lista, ou o valor de um campo na tela do registro, com um único clique. Esta opção define o que é copiado ao clicar na lista (cell / row / record / link)."
+  },
+  "help_grab_copy_title": {
+    "message": "Grab Copy"
+  },
+  "help_grab_copy_summary": {
+    "message": "Copia de uma vez o conteúdo da tela atual: a tabela inteira nas telas de lista e de relatório, ou o registro na tela de detalhes. O resultado aparece na prévia."
+  },
+  "help_delimiter_title": {
+    "message": "Delimitador (csv / tsv)"
+  },
+  "help_delimiter_summary": {
+    "message": "O delimitador usado ao copiar linhas, registros e tabelas. Escolha tsv para colar no Excel ou em uma planilha."
+  },
+  "help_record_format_title": {
+    "message": "Formato do registro"
+  },
+  "help_record_format_summary": {
+    "message": "O formato usado ao copiar um único registro: csv/tsv, json (também serve para colar em outro aplicativo) ou template (preenche o seu próprio texto)."
+  },
+  "help_toggle_title": {
+    "message": "kinToys ligado / desligado"
+  },
+  "help_toggle_summary": {
+    "message": "Desativa temporariamente todos os recursos do kinToys. Enquanto estiver desligado, a cópia com clique para e os botões que o kinToys adiciona ao kintone ficam ocultos."
+  },
+  "help_template_title": {
+    "message": "Modelos"
+  },
+  "help_template_summary": {
+    "message": "Monte textos, como o corpo de um e-mail, escrevendo %código_do_campo% onde o valor do registro deve entrar. Você pode salvar vários modelos com nome e alternar entre eles."
+  },
+  "help_image_copy_title": {
+    "message": "Cópia como imagem"
+  },
+  "help_image_copy_summary": {
+    "message": "Copia o resultado do Grab Copy da tela de detalhes para a área de transferência como imagem em vez de texto."
+  },
+  "help_linebreak_title": {
+    "message": "Quebras de linha na lista"
+  },
+  "help_linebreak_summary": {
+    "message": "Mostra as células de texto de uma linha e de várias linhas da lista com as quebras de linha."
+  },
+  "help_record_json_paste_title": {
+    "message": "Colar JSON do registro"
+  },
+  "help_record_json_paste_summary": {
+    "message": "Cola um registro copiado em formato json na tela de inclusão ou edição de outro aplicativo. Só são preenchidos os campos cujo código e tipo coincidem."
+  },
+  "help_subtable_importer_title": {
+    "message": "Importador de subtabela"
+  },
+  "help_subtable_importer_summary": {
+    "message": "Na tela de inclusão ou edição, adiciona o CSV da área de transferência a uma tabela como novas linhas. A primeira linha é comparada com os nomes das colunas da tabela."
+  },
+  "help_field_setting_copy_title": {
+    "message": "Copiar / colar configurações de campo"
+  },
+  "help_field_setting_copy_summary": {
+    "message": "Na caixa de configurações de campo do editor de formulário, ⬆️ copia as configurações como JSON e ⬇️ cola em outro campo."
+  },
+  "help_filter_copy_title": {
+    "message": "Copiar / colar condições de filtro"
+  },
+  "help_filter_copy_summary": {
+    "message": "Na caixa de filtro da lista, ⬆️ copia as condições e a ordenação como JSON e ⬇️ cola em outra lista ou aplicativo."
+  },
+  "help_plugin_config_title": {
+    "message": "Exportar / importar configurações de plug-in"
+  },
+  "help_plugin_config_summary": {
+    "message": "Salva as configurações de um plug-in em um arquivo JSON e as carrega no mesmo plug-in de outro aplicativo ou ambiente."
+  },
+  "help_simple_url_title": {
+    "message": "Copiar URL simples"
+  },
+  "help_simple_url_summary": {
+    "message": "Copia a URL da página atual do kintone sem os parâmetros desnecessários."
   }
 }
