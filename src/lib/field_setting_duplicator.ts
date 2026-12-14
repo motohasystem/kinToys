@@ -100,6 +100,9 @@ interface LookupJson {
     sort?: Array<{ field: string; order: string }>;       // ソートの初期設定
 }
 
+// kintone の選択肢（ドロップダウン・ラジオボタン・チェックボックス等）は 1 フィールドにつき 1,000 個まで
+const MAX_SELECTIONS = 1000;
+
 export class FieldSettingDuplicator {
 
     // コピー時に整形JSONにするか（オプションで切替。未設定時は整形ON）
@@ -518,8 +521,10 @@ export class FieldSettingDuplicator {
             while (count() === from && w < 600) { await this._wait(50); w += 50; }
             return count() !== from;
         };
+        // 行が増減しなくなったら clickAndWait が false を返して中断する。回数の上限は念のための保険
+        const limit = Math.max(100, target);
         let guard = 0;
-        while (count() < target && guard++ < 100) {
+        while (count() < target && guard++ < limit) {
             const rows = dlg.querySelectorAll(listSel);
             const last = rows[rows.length - 1];
             const add = last ? (last.querySelector('button[title="追加する"]') as HTMLElement | null) : null;
@@ -1021,7 +1026,9 @@ export class FieldSettingDuplicator {
             if (v !== "" && !merged.includes(v)) merged.push(v);
         }
         if (merged.length === 0) return;
-        values = merged;
+        // kintone の選択肢は 1 フィールドにつき MAX_SELECTIONS 個まで。超える分は貼り付けず、あとで件数を知らせる
+        const requested = merged.length;
+        values = merged.slice(0, MAX_SELECTIONS);
 
         const itemSel = '[class*="FieldOptions-options-item"]';
         const count = () => dlg.querySelectorAll(itemSel).length;
@@ -1030,17 +1037,18 @@ export class FieldSettingDuplicator {
         const clickAndWait = async (btn: HTMLElement | null, from: number): Promise<boolean> => {
             if (btn == null) return false;
             btn.click();
+            // 選択肢が数百個あっても時間がかかりすぎないよう、短い間隔で確認する
             let waited = 0;
             while (count() === from && waited < 600) {
-                await this._wait(50);
-                waited += 50;
+                await this._wait(10);
+                waited += 10;
             }
             return count() !== from;
         };
 
-        // 追加
+        // 追加（行が増えなくなったら clickAndWait が false を返して中断する。回数の上限は念のための保険）
         let guard = 0;
-        while (count() < values.length && guard++ < 100) {
+        while (count() < values.length && guard++ < MAX_SELECTIONS) {
             const rows = dlg.querySelectorAll(itemSel);
             const last = rows[rows.length - 1];
             const addBtn = last ? (last.querySelector('button[title="追加する"]') as HTMLElement | null) : null;
@@ -1048,7 +1056,7 @@ export class FieldSettingDuplicator {
         }
         // 削除（最低1行は残す）
         guard = 0;
-        while (count() > values.length && count() > 1 && guard++ < 100) {
+        while (count() > values.length && count() > 1 && guard++ < MAX_SELECTIONS) {
             const rows = dlg.querySelectorAll(itemSel);
             const last = rows[rows.length - 1];
             const rmBtn = last ? (last.querySelector('button[title="削除する"]') as HTMLElement | null) : null;
@@ -1058,6 +1066,15 @@ export class FieldSettingDuplicator {
         // 値をセット（行が確定してから再クエリ）
         const inputs = Array.from(dlg.querySelectorAll('input[aria-label="選択肢名"]')) as HTMLInputElement[];
         values.forEach((v, i) => { if (inputs[i]) this._setReactInput(inputs[i], v); });
+
+        // 入りきらなかった選択肢があれば、黙って切り捨てずに件数を知らせる
+        const pasted = Math.min(inputs.length, values.length);
+        if (pasted < requested) {
+            const reason = requested > MAX_SELECTIONS && pasted >= MAX_SELECTIONS
+                ? `kintone の選択肢は ${MAX_SELECTIONS} 個までのため、超えた分は貼り付けていません。`
+                : "行を追加できなかったため、残りは貼り付けていません。";
+            window.alert(`選択肢 ${requested} 個のうち、${pasted} 個を貼り付けました。\n${reason}`);
+        }
     }
 
     // 並び（align ラジオ: horizontal/vertical）
